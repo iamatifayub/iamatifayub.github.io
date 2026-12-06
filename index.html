@@ -413,17 +413,18 @@ footer::before{max-width:1200px;margin:0 auto var(--gap)}
 .tile .go{line-height:1.1}
 /* trim the built-in space above capitals and below the baseline, so box padding is what the eye sees */
 .ecard,.pc,.tile,.cl,.kb,.skc,.ablock{text-box:trim-both cap alphabetic}
-.hstats div{justify-content:center!important;text-box:trim-both cap alphabetic}
+.hstats div{justify-content:flex-start!important;text-box:trim-both cap alphabetic}
 .ski svg{width:22px;height:22px;display:block}
 .divline{height:1px;background:linear-gradient(90deg,transparent,rgba(220,203,255,.28) 12%,rgba(220,203,255,.28) 88%,transparent);margin:var(--gap) 0}
 
 /* consistency pass: one size for every highlight value */
 .hstats b,.hstats b.word{font-size:clamp(24px,2.6vw,32px);line-height:1.15;white-space:normal}
 .hstats span{margin-top:8px}
-.hstats div{justify-content:center}
+.hstats div{justify-content:flex-start}
 .kb b,.kb b:not([data-n]){font-size:clamp(24px,2.6vw,32px);line-height:1.15}
 .kb span{margin-top:6px;line-height:1.35}
 .metric{justify-content:flex-start!important}.metric .kn{margin-top:14px}.metric .ctrl{margin-top:auto;padding-top:20px}
+@media (min-width:561px){.hstats{gap:22px 26px}.hstats div{padding:14px 12px}.hstats b,.hstats b.word{font-size:clamp(22px,2.2vw,28px)}.hstats span{font-size:12.5px;margin-top:6px}.hstats div{justify-content:flex-start}}
 </style>
 </head>
 <body>
