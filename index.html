@@ -570,7 +570,7 @@ section#contact>.wrap::before{margin-bottom:calc(2*var(--L))!important}
     <div><b data-n="2.8" data-suf="x">2.8x</b><span>Regional GMV Growth at CARS24, Northeast India</span></div>
     <div><b data-n="30" data-pre="$" data-suf="M+">$30M+</b><span>Regional ARR Built at Zomato</span></div>
     <div><b class="word">Multiple</b><span>Apps Built for Daily Use (Non-Monetised)</span></div>
-    <div class="full"><b class="word">People, Process, Product</b><span>Trying to Master the People, Process and Product Sides of Business</span></div>
+    <div class="full"><b class="word">People, Process, Product</b><span>Trying to Master the People, Process and Product Sides of a Business</span></div>
   </div>
   <a class="hint" href="#experience" aria-label="Scroll down"><span>Scroll</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
@@ -733,7 +733,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- hero roles typing ---------- */
-(()=>{const R=['Multiple Roles @ Navi','Built Navi\'s Collections Team','Built Regional Businesses At Zomato & CARS24','Tried Building Dwelly (Proptech)','Curious Learner'],el=$('#role');
+(()=>{const R=['Multiple Roles At Navi','Built Navi\'s Collections Team','Built Regional Businesses At Zomato & CARS24','Tried Building Dwelly (Proptech)','Curious Learner'],el=$('#role');
  if(reduce){el.textContent=R.join(' | ');return}
  let i=0,j=0,del=false;(function tick(){const w=R[i];el.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(j>0){j--;setTimeout(tick,22)}else{del=false;i=(i+1)%R.length;setTimeout(tick,300)}})();
 })();
@@ -788,7 +788,7 @@ $('#experience').addEventListener('pointerenter',stopAuto);
 
 /* ---------- projects accordion ---------- */
 const P=[
-['Tara - Astro Guide','Astrology','tara/','Your Vedic birth chart from real planet maths, and answers on 10+ topics for your next 2 years'],
+['Tara - Astro Guide','Astrology','tara/','Your Vedic birth chart from real planetary maths, and answers on 10+ topics for your next 2 years'],
 ['Compoundly','Money','compoundly/','Screen mutual funds and see how your SIP could grow over time'],
 ['Red Flag Detector','Love','red-flag-detector/','Spot red flags in chats from WhatsApp, Shaadi.com, Bumble and more'],
 ['Bima Decoder','Money','health-policy-ka-sach/','Pick your health policy and see what it really pays in plain words, with no AI and no commission'],
