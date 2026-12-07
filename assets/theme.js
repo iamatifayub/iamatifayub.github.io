@@ -42,6 +42,7 @@
   '.lg-th::before{content:"";position:absolute;left:8%;right:8%;top:1px;height:48%;border-radius:999px 999px 60% 60%/999px 999px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06));opacity:.75}',
   '.lg-th::after{content:"";position:absolute;left:18%;right:18%;bottom:1px;height:28%;border-radius:999px;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}',
   '.lg-grp.lg-multi{border-radius:22px!important}',
+  '@media (max-width:560px){.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b){min-height:36px}}',
   '.lg-grp.lg-fit{width:fit-content!important;max-width:100%}',
   '@media (prefers-reduced-motion:reduce){.lg-th{transition:none}}',
   'html.th-inv .lg-th{filter:invert(1) hue-rotate(180deg)}',
@@ -50,6 +51,11 @@
   'html[data-native-light].th-lightbase .lg-grp{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(124,77,255,.06))!important;border-color:rgba(124,77,255,.20)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(124,77,255,.12),0 8px 22px rgba(124,77,255,.12)!important}',
   'html[data-native-light].th-lightbase .lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b):hover:not(.lg-on){background:rgba(124,77,255,.07)!important}',
   '.th-cap,html.th-live select{text-transform:capitalize;font-weight:700!important}h1.th-cap,h2.th-cap{font-weight:inherit!important}',
+  'html.th-inv input[type=checkbox],html.th-inv input[type=radio]{filter:invert(1) hue-rotate(180deg)}',
+  'input[type=checkbox],input[type=radio]{accent-color:#7c4dff}',
+  'input[type=date],input[type=time],input[type=datetime-local],input[type=month]{max-width:100%;min-width:0;box-sizing:border-box}',
+  '@supports (-webkit-touch-callout:none){input[type=date],input[type=time],input[type=datetime-local],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;text-align:left;min-height:44px}}',
+  '.ts-slot{margin-left:auto!important}',
   '.ts-right{display:inline-flex;align-items:center;gap:12px}.ts-slot{display:inline-flex;align-items:center;margin-left:12px}'
   ].join('\n');
   var st=document.createElement('style');st.textContent=css;(document.head||root).appendChild(st);
@@ -147,7 +153,7 @@
 
   /* live pages only: short labels, headings, filters, tags and buttons are bold with every word capitalised. Sentences are left alone */
   var LIVE=/^\/(|tara|compoundly|red-flag-detector|health-policy-ka-sach|resume-to-website|ask-noor|food-by-mood)\/?(index\.html)?$/.test(location.pathname);
-  var CAPSEL='h1,h2,h3,h4,h5,h6,label,button:not(.ts),summary,option,th,legend,.lab,.c,.st,.chip,.tag,.badge,[role=tab]';
+  var CAPSEL='.tabs a,h1,h2,h3,h4,h5,h6,label,button:not(.ts),summary,option,th,legend,.lab,.c,.st,.chip,.tag,.badge,[role=tab]';
   var capBusy=false;
   if(LIVE)root.classList.add('th-live');
   function cap(){if(!LIVE||capBusy)return;capBusy=true;requestAnimationFrame(function(){capBusy=false;
