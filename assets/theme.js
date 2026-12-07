@@ -27,13 +27,14 @@
   /* brand reds keep their true colour in the light look */
   'html.th-inv .th-keep{filter:invert(1) hue-rotate(180deg)}',
   /* Liquid Glass option groups */
-  '.lg-grp{position:relative!important;padding:4px!important;gap:4px!important;border-radius:16px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(220,203,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}',
-  '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b){position:relative;z-index:1;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px!important;transition:color .3s,background-color .2s}',
+  '.lg-grp{position:relative!important;padding:4px!important;gap:4px!important;border-radius:999px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(220,203,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}',
+  '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b){position:relative;z-index:1;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:999px!important;transition:color .3s,background-color .2s}',
   '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b):hover:not(.lg-on){background:rgba(255,255,255,.07)!important}',
   '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b).lg-on{color:#fff!important}',
-  '.lg-th{position:absolute;z-index:0;pointer-events:none;border-radius:12px;opacity:0;background:linear-gradient(180deg,var(--lg1,#9a73ff),var(--lg2,#6a3df0));box-shadow:0 6px 18px var(--lgs,rgba(124,77,255,.45)),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.15);transition:left .45s cubic-bezier(.3,1.35,.5,1),top .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1),height .45s cubic-bezier(.3,1.35,.5,1),opacity .2s}',
+  '.lg-th{position:absolute;z-index:0;pointer-events:none;border-radius:999px;opacity:0;background:linear-gradient(180deg,var(--lg1,#5b37b8),var(--lg2,#34197a));border:1px solid rgba(255,255,255,.16);box-sizing:border-box;box-shadow:0 4px 14px var(--lgs,rgba(36,10,96,.55)),inset 0 1px 0 rgba(255,255,255,.28);transition:left .45s cubic-bezier(.3,1.35,.5,1),top .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1),height .45s cubic-bezier(.3,1.35,.5,1),opacity .2s}',
   '.lg-th.lg-ok{opacity:1}.lg-th.lg-now{transition:none}',
-  '.lg-th::after{content:"";position:absolute;left:10%;right:10%;top:2px;height:42%;border-radius:10px;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0))}',
+  '.lg-th::after{content:"";position:absolute;left:12%;right:12%;top:1px;height:45%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0))}',
+  '.lg-grp.lg-multi{border-radius:26px!important}',
   '@media (prefers-reduced-motion:reduce){.lg-th{transition:none}}',
   'html.th-inv .lg-th{filter:invert(1) hue-rotate(180deg)}',
   '.lg-txt-l>:not(.lg-th):not(#lg_a):not(#lg_b):not(.lg-on){color:#fff!important}.lg-txt-d>:not(.lg-th):not(#lg_a):not(#lg_b):not(.lg-on){color:#1a1030!important}',
@@ -127,6 +128,7 @@
     for(var i=0;i<groups.length;i++){var g=groups[i],t=g.querySelector(':scope>.lg-th'),cur=null;if(!t)continue;
       for(var c=g.firstElementChild;c;c=c.nextElementSibling){if(c===t||!opt(c))continue;var o=isOn(c);if(o)cur=c;if(o!==c.classList.contains('lg-on'))c.classList.toggle('lg-on',o)}
       if(!cur||!cur.offsetWidth){t.classList.remove('lg-ok');continue}
+      var mu=g.offsetHeight>cur.offsetHeight*1.7;if(mu!==g.classList.contains('lg-multi'))g.classList.toggle('lg-multi',mu);
       t.style.left=cur.offsetLeft+'px';t.style.top=cur.offsetTop+'px';t.style.width=cur.offsetWidth+'px';t.style.height=cur.offsetHeight+'px';
       if(!t.classList.contains('lg-ok')){t.classList.add('lg-ok');(function(x){requestAnimationFrame(function(){requestAnimationFrame(function(){x.classList.remove('lg-now')})})})(t)}}
   }
