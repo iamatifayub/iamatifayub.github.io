@@ -50,7 +50,7 @@
   'html.th-inv .lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b).lg-on{color:#000!important;text-shadow:none}',
   'html[data-native-light].th-lightbase .lg-grp{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(124,77,255,.06))!important;border-color:rgba(124,77,255,.20)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(124,77,255,.12),0 8px 22px rgba(124,77,255,.12)!important}',
   'html[data-native-light].th-lightbase .lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b):hover:not(.lg-on){background:rgba(124,77,255,.07)!important}',
-  '.th-cap,html.th-live select{text-transform:capitalize;font-weight:700!important}.th-cap small{text-transform:none;font-weight:400!important}h1.th-cap,h2.th-cap{font-weight:inherit!important}',
+  '.th-cap,html.th-live select{text-transform:capitalize;font-weight:700!important}.th-cap.th-up{text-transform:uppercase}.th-cap small{text-transform:none;font-weight:400!important}h1.th-cap,h2.th-cap{font-weight:inherit!important}',
   'html.th-inv input[type=checkbox],html.th-inv input[type=radio]{filter:invert(1) hue-rotate(180deg)}',
   'input[type=checkbox],input[type=radio]{accent-color:#7c4dff}',
   'input[type=date],input[type=time],input[type=datetime-local],input[type=month]{max-width:100%;min-width:0;box-sizing:border-box}',
@@ -163,7 +163,7 @@
       if(e.tagName==='LABEL'&&e.querySelector('input[type=checkbox],input[type=radio]'))continue;
       var t=(e.textContent||'').trim();if(!t||/[.?!।]$/.test(t))continue;
       if(t.split(/\s+/).length>6)continue;
-      e.classList.add('th-cap')}})}
+      if(getComputedStyle(e).textTransform==='uppercase')e.classList.add('th-up');e.classList.add('th-cap')}})}
   function init(){
     detect();
     var slot=document.getElementById('themeSlot');
