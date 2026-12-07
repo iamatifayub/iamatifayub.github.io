@@ -4,9 +4,9 @@ D=sys.argv[1];t=dt.date.today();prev=(t.replace(day=1)-dt.timedelta(days=1))
 def fy(d): y=d.year if d.month>=4 else d.year-1; return f"{y}-{y+1}"
 def get(month,p):
     u=f"https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month={month}&strCat=-1&strType=-1&page={p}&pageSize=100"
-    for i in range(4):
+    for i in range(6):
         try: return json.load(urllib.request.urlopen(u,timeout=60))
-        except Exception: pass
+        except Exception: __import__('time').sleep(5*(i+1))
     return {'data':[],'meta':{'pageCount':0}}
 out={}
 for d in (t,prev):  # current month wins, last month fills gaps
@@ -18,3 +18,4 @@ for d in (t,prev):  # current month wins, last month fills gaps
     for k,v in cur.items(): out.setdefault(k,v)
     print(m,len(rows),len(out))
 json.dump(out,open(f'{D}/ter_map.json','w'))
+if len(out)<1000: sys.exit(f'only {len(out)} fees downloaded from AMFI, stopping so the live data stays as it is')
