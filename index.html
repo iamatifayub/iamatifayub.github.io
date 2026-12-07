@@ -463,6 +463,11 @@ footer::before{max-width:none!important;width:calc(min(1340px,100%) - 2*max(5vw,
 /* audit: space from the top bar to HOME equals the section gap */
 #home{padding-top:calc(var(--navh,100px) + var(--gap) - 7px)!important}
 @media (max-width:560px){#home{padding-top:calc(var(--navh,100px) + var(--gap) - 5px)!important}}
+/* light theme: stronger box tint, darker body text, clean logo tile */
+html.th-inv:root{--card:rgba(196,170,255,.15)!important;--line:rgba(220,203,255,.34)!important;--muted:#d6ccf2}
+html.th-inv .tile p,html.th-inv .skc p,html.th-inv .cl span,html.th-inv .ecard li{color:#ddd4f5}
+html.th-inv .crest:not(.k){background:#000}
+html.th-inv .tile .c,html.th-inv .cap:not(.hl),html.th-inv .tile .st:not(.live),html.th-inv .rh .c,html.th-inv .badge{color:#e0d2ff}
 </style>
 <script src="assets/theme.js"></script>
 </head>
