@@ -30,7 +30,7 @@
   'html.th-inv .th-keep{filter:invert(1) hue-rotate(180deg)}',
   /* Liquid Glass option groups */
   '.lg-grp{position:relative!important;padding:5px!important;gap:4px!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.28),inset 0 0 18px rgba(255,255,255,.04),0 10px 28px rgba(8,0,30,.28)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}',
-  '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b){position:relative;z-index:1;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:999px!important;transition:color .3s,background-color .2s,transform .15s}',
+  '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b){position:relative;z-index:1;font-weight:700!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:999px!important;transition:color .3s,background-color .2s,transform .15s}',
   '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b):hover:not(.lg-on){background:rgba(255,255,255,.07)!important}',
   '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b):active{transform:scale(.97)}',
   '.lg-grp>:not(.lg-th):not(#lg_a):not(#lg_b).lg-on{color:#fff!important;text-shadow:0 1px 2px rgba(20,0,50,.45)}',
@@ -124,7 +124,7 @@
   }
   function find(){
     var all=document.body.getElementsByTagName('*');
-    for(var i=0;i<all.length;i++){var e=all[i];if(e.classList.contains('lg-grp')||e.closest('.ts')||e.classList.contains('in'))continue;
+    for(var i=0;i<all.length;i++){var e=all[i];if(e.classList.contains('lg-grp')||e.closest('.ts')||e.closest('nav,.nav,.links')||e.classList.contains('in'))continue;
       var k=[],on=0;for(var c=e.firstElementChild;c;c=c.nextElementSibling)if(opt(c)){k.push(c);if(isOn(c))on++}
       if(k.length<2||on!==1)continue;
       var txt=true;for(var j=0;j<k.length;j++)if(!k[j].textContent.trim()){txt=false;break}if(!txt)continue;
