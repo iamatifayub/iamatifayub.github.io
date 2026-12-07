@@ -493,22 +493,56 @@ footer{color:var(--muted)!important}
 @media (max-width:560px){.orb .d{font-size:11px!important}}
 </style>
 <script src="assets/theme.js?v=1796657632"></script>
+<style id="home-tweak">
+.name{font-size:clamp(40px,7.4vw,100px)!important;margin-top:calc(var(--L) - .1em)!important;margin-bottom:-.12em!important}
+:root{--L:18px}
+#home{padding-top:calc(var(--navh,100px) + var(--L))!important}
+#home .tag{margin:0!important}
+#home .edu{margin-top:var(--L)!important}
+#home .roles{margin-top:var(--L)!important;min-height:1.45em!important}
+#home .hstats{margin-top:calc(2*var(--L))!important}
+@media (max-width:980px){#home .roles{min-height:2.9em!important}}
+.hint{display:flex;flex-direction:column;align-items:center;width:max-content;margin:28px auto 0;text-decoration:none;color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.hint span{margin-bottom:6px}
+.hint svg{width:22px;height:22px;margin-top:-10px;fill:none;stroke:#b18cff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:hintDown 1.6s ease-in-out infinite}
+.hint svg:last-child{animation-delay:.18s;opacity:.55}
+.hint:hover{color:#fff}
+@keyframes hintDown{0%,100%{transform:translateY(-3px);opacity:.25}50%{transform:translateY(4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hint svg{animation:none;opacity:.8}}
+/* scroll hint floats at bottom of screen, fades once you scroll */
+.hint{position:fixed!important;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0!important;z-index:40;padding:8px 16px 6px;border-radius:999px;border:1px solid rgba(220,203,255,.16);background:rgba(13,2,32,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .35s,visibility .35s}
+.hint.gone{opacity:0;visibility:hidden;pointer-events:none}
+.hint{flex-direction:row!important;gap:8px;padding:8px 14px 8px 16px!important;height:34px;box-sizing:border-box}.hint span{margin:0!important}.hint svg{margin:0!important;width:16px;height:16px}.hint svg:last-child{display:none}
+/* one spacing rule: 1 line inside a section, 2 lines from a section's top line to its heading */
+:root{--lead:var(--L)!important}
+#home{padding-bottom:calc(2*var(--L))!important}
+section:not(#home){padding-top:0!important;padding-bottom:calc(2*var(--L))!important}
+section:not(#home)>.wrap::before{margin-bottom:calc(2*var(--L) - 7px)!important}
+section:not(#home)>.wrap>.tag:first-child,#projects .ptop>div:first-child>.tag:first-child{margin-top:0!important}
+section h2{margin-top:var(--L)!important}
+section .sub{margin-top:var(--L)!important}
+footer::before{margin-bottom:calc(2*var(--L))!important}
+section .ecard+.ecard{margin-top:var(--L)!important}
+#contact .divline{margin-top:calc(2*var(--L))!important;margin-bottom:0!important}
+#contact .divline+.tag{margin-top:calc(2*var(--L) - 7px)!important}
+
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" data-noinvert></canvas><div class="veil"></div>
 
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#home"><b>Atif Ayub</b><span>PEOPLE &amp; DATA | BUSINESS LEADERSHIP | CONSUMER TECH | FINTECH</span></a>
-  <nav class="links" aria-label="Sections"><a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><span id="themeSlot" class="theme-slot"></span>
+  <a class="brand" href="#home"><b>Atif's Profile</b><span>PEOPLE &amp; DATA | BUSINESS LEADERSHIP | CONSUMER TECH | FINTECH</span></a>
+  <nav class="links" aria-label="Sections"><a href="#home">Home</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><span id="themeSlot" class="theme-slot"></span>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="burger x" id="close" aria-label="Close menu">✕</button>
   <div class="tag">Navigation</div>
-  <a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  <a href="#home">Home</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   <div class="ext"><a href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/iamatifayub" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
-<nav class="rail" aria-label="Section progress"><a href="#home" aria-label="Home"></a><a href="#education" aria-label="Education"></a><a href="#experience" aria-label="Experience"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
+<nav class="rail" aria-label="Section progress"><a href="#home" aria-label="Home"></a><a href="#experience" aria-label="Experience"></a><a href="#education" aria-label="Education"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
 
 <main>
 <section id="home"><div class="wrap">
@@ -525,9 +559,34 @@ footer{color:var(--muted)!important}
     <div><b class="word">Multiple</b><span>Personal Projects: Apps Built for Daily Use<br>(Non-Monetised)</span></div>
     <div class="full"><b class="word">People, Process, Product</b><span>Trying to Master the People, Process and Product Sides of Business</span></div>
   </div>
+  <a class="hint" href="#experience" aria-label="Scroll down"><span>Scroll</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
-<a class="cue" href="#education" aria-label="Scroll to education"><i></i>SCROLL</a>
+
 </section>
+
+<section id="experience"><div class="wrap">
+  <div class="tag rv"><b>Professional Experience</b></div>
+  <h2 class="rv">Where I've Built</h2>
+  <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
+  <div class="ecard rv">
+    <div class="ehead"><h3>Work Experience</h3><span class="badge">Consumer &amp; Fintech</span></div>
+  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
+  <div class="panel rv">
+    <div class="pc" id="pc"></div>
+    <div class="pc metric" id="pm"></div>
+  </div>
+  </div>
+  <div class="ecard rv" style="margin-top:24px">
+    <div class="ehead"><h3>Skills</h3><span class="badge">5 Categories</span></div>
+  <div class="skgrid">
+    <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski"><svg aria-hidden="true" class="lucide lucide-chess-knight" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" /> <path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456" /> <path d="m15 5 1.425-1.425" /> <path d="m17 8 1.53-1.53" /> <path d="M9.713 12.185 7 18" /> </svg></div><h4>Strategy</h4><p>Where to play and how to win</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski"><svg aria-hidden="true" class="lucide lucide-users-round" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </svg></div><h4>Leadership</h4><p>Building teams that hit targets</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
+    <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski"><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg></div><h4>AI &amp; Building</h4><p>Turning ideas into live products</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web &amp; Mobile Apps</li></ul></div>
+    <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski"><svg aria-hidden="true" class="lucide lucide-trending-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></div><h4>Data &amp; Growth</h4><p>Finding what users really do</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
+    <div class="skc rv" style="--c1:#8b9bff;--c2:#4f46e5"><div class="ski"><svg aria-hidden="true" class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></div><h4>Operations</h4><p>Making work run smoothly at scale</p><ul><li>Process Design</li><li>Program Management</li><li>Lean Six Sigma</li><li>Vendor Management</li><li>Cost Optimisation</li></ul></div>
+  </div>
+  </div>
+</div></section>
 
 <section id="education"><div class="wrap">
   <div class="tag rv"><b>Education</b></div>
@@ -553,30 +612,6 @@ footer{color:var(--muted)!important}
     </div>
   </div>
 
-</div></section>
-
-<section id="experience"><div class="wrap">
-  <div class="tag rv"><b>Professional Experience</b></div>
-  <h2 class="rv">Where I've Built</h2>
-  <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
-  <div class="ecard rv">
-    <div class="ehead"><h3>Work Experience</h3><span class="badge">Consumer &amp; Fintech</span></div>
-  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
-  <div class="panel rv">
-    <div class="pc" id="pc"></div>
-    <div class="pc metric" id="pm"></div>
-  </div>
-  </div>
-  <div class="ecard rv" style="margin-top:24px">
-    <div class="ehead"><h3>Skills</h3><span class="badge">5 Categories</span></div>
-  <div class="skgrid">
-    <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski"><svg aria-hidden="true" class="lucide lucide-chess-knight" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" /> <path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456" /> <path d="m15 5 1.425-1.425" /> <path d="m17 8 1.53-1.53" /> <path d="M9.713 12.185 7 18" /> </svg></div><h4>Strategy</h4><p>Where to play and how to win</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
-    <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski"><svg aria-hidden="true" class="lucide lucide-users-round" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </svg></div><h4>Leadership</h4><p>Building teams that hit targets</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
-    <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski"><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg></div><h4>AI &amp; Building</h4><p>Turning ideas into live products</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web &amp; Mobile Apps</li></ul></div>
-    <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski"><svg aria-hidden="true" class="lucide lucide-trending-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></div><h4>Data &amp; Growth</h4><p>Finding what users really do</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
-    <div class="skc rv" style="--c1:#8b9bff;--c2:#4f46e5"><div class="ski"><svg aria-hidden="true" class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></div><h4>Operations</h4><p>Making work run smoothly at scale</p><ul><li>Process Design</li><li>Program Management</li><li>Lean Six Sigma</li><li>Vendor Management</li><li>Cost Optimisation</li></ul></div>
-  </div>
-  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
@@ -766,5 +801,6 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- top bar height for even spacing ---------- */
 (()=>{const n=document.querySelector('.nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f)})();
 </script>
+<script>(()=>{const h=document.querySelector('.hint');if(!h)return;const f=()=>h.classList.toggle('gone',scrollY>40);addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
