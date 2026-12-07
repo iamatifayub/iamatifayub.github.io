@@ -538,7 +538,7 @@ section#contact>.wrap::before{margin-bottom:calc(2*var(--L))!important}
 .ehead{padding-bottom:4px!important;margin-bottom:13px!important}@media (max-width:980px){.ehead{padding-bottom:8px!important;margin-bottom:14px!important}}.ecard .ehead+.track{margin-top:-10px!important}
 .pc .co{margin-top:10px!important}.pc .co img{width:28px!important;height:28px!important}.pc ul{margin-top:12px!important;padding-top:12px!important}
 .ski{width:38px!important;height:38px!important;border-radius:11px!important}.ski svg{width:19px!important;height:19px!important}.skc{padding:18px 18px 18px!important}.skc h4{margin-top:12px!important}.skc p{margin-bottom:10px!important}.skc ul{padding-top:10px!important;gap:7px!important}
-@media (max-width:980px){.skc{grid-template-columns:32px 1fr!important}.ski{width:32px!important;height:32px!important;border-radius:9px!important}.ski svg{width:17px!important;height:17px!important}.skc{padding:12px 14px!important}.skc h4{margin-top:0!important}.skc p{margin-bottom:0!important}.skc ul{margin-top:10px!important;padding-top:10px!important;gap:6px!important}.skc li{padding:4px 9px!important}.skc ul{margin-top:8px!important}}@media (min-width:981px){#home .hstats{gap:26px!important}}
+@media (max-width:980px){.skc{grid-template-columns:32px 1fr!important}.ski{width:32px!important;height:32px!important;border-radius:9px!important}.ski svg{width:17px!important;height:17px!important}.skc{padding:12px 14px!important}.skc h4{margin-top:0!important}.skc p{margin-bottom:0!important}.skc ul{margin-top:10px!important;padding-top:10px!important;gap:6px!important}.skc li{padding:4px 6px!important;font-size:11.5px!important;letter-spacing:-.01em}.skc ul{column-gap:4px!important;row-gap:6px!important}.skc{padding-left:10px!important;padding-right:10px!important}.skgrid{margin-left:-9px;margin-right:-9px}.skc ul{margin-top:8px!important}}@media (min-width:981px){#home .hstats{gap:26px!important}}
 
 </style>
 </head>
@@ -815,5 +815,13 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 (()=>{const n=document.querySelector('.nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f)})();
 </script>
 <script>(()=>{const h=document.querySelector('.hint');if(!h)return;const f=()=>h.classList.toggle('gone',scrollY>40);addEventListener('scroll',f,{passive:true});f()})();</script>
+<script>/* pack skill pills into the fewest rows on phone */
+(()=>{const mq=matchMedia('(max-width:980px)');
+function pack(){document.querySelectorAll('.skc ul').forEach(ul=>{const li=[...ul.children];li.forEach(l=>l.style.order='');if(!mq.matches)return;
+ const W=ul.clientWidth,g=parseFloat(getComputedStyle(ul).columnGap)||6;const it=li.map(l=>({l,w:l.getBoundingClientRect().width})).sort((a,b)=>b.w-a.w);
+ const rows=[];it.forEach(x=>{let r=rows.find(r=>r.w+g+x.w<=W+0.5);if(r){r.items.push(x);r.w+=g+x.w}else rows.push({w:x.w,items:[x]})});
+ let o=0;rows.forEach(r=>r.items.forEach(x=>x.l.style.order=o++))})}
+addEventListener('load',()=>{pack();setTimeout(pack,600)});addEventListener('resize',pack);mq.addEventListener('change',pack)})();
+</script>
 </body>
 </html>
