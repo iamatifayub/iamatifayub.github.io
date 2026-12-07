@@ -2,8 +2,11 @@
    One choice (localStorage "theme") is shared across the whole site. */
 (function(){
   var KEY='theme',root=document.documentElement;
-  function get(){try{return localStorage.getItem(KEY)||'dark'}catch(e){return 'dark'}}
-  function save(m){try{localStorage.setItem(KEY,m)}catch(e){}}
+  /* dark is the default on every new visit; a light choice lasts only while this tab stays open */
+  try{localStorage.removeItem(KEY)}catch(e){}
+  try{var nv=performance.getEntriesByType('navigation')[0];if(!nv||nv.type!=='navigate'||!document.referrer||new URL(document.referrer).host!==location.host)sessionStorage.removeItem(KEY)}catch(e){}
+  function get(){try{return sessionStorage.getItem(KEY)||'dark'}catch(e){return 'dark'}}
+  function save(m){try{sessionStorage.setItem(KEY,m)}catch(e){}}
 
   var css=[
   '.ts{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:58px;height:28px;padding:0 8px;box-sizing:border-box;border-radius:99px;cursor:pointer;font:15px/1 system-ui,sans-serif;flex:none;vertical-align:middle;transition:background .25s,border-color .25s}',
