@@ -7,3 +7,4 @@
 - Capitalise every word in headings, buttons, labels, tags and type names, like "Future Faker", "Victim Player", "Find The Moments", "Paisa Aur Dhan"
 - Never paste secrets into chat. The Folio Forge client secret goes only into Cloudflare
 - Explain things in plain, simple language. Challenge my plans, don't change your answer just because I push back, and give a clear verdict
+- Every change must be done on both the laptop website and the mobile view, and checked on both. UI must look exactly the same on both; only layout may adapt on mobile
