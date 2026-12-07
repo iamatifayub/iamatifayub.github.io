@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-native-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,6 +69,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.phone{margin:0}}
 @media(max-width:600px){.ways{grid-template-columns:1fr}.top nav a{padding:10px 8px}}
 @media(prefers-reduced-motion:no-preference){.btn,.app{transition:transform .2s}.app:hover{transform:translateY(-3px)}}
+html:not(.th-lightbase){--ink:#fff}
+html:not(.th-lightbase) body{background:#0b011b;color:#fff}
+html:not(.th-lightbase) .deep{background:#1c0640}
+html:not(.th-lightbase) footer{background:#12032b}
+html:not(.th-lightbase) h2.sec{color:#fff}
+html:not(.th-lightbase) .sub{color:#c9bdf0}
+html:not(.th-lightbase) .app{background:#1d0b44;border:1px solid #3a2378}
+html:not(.th-lightbase) .app h3,html:not(.th-lightbase) .app .st{color:#fff}
+html:not(.th-lightbase) .app p{color:#e7defa}
+html:not(.th-lightbase) .app .was{color:#b9a2ef}
+html:not(.th-lightbase) .app.live{background:#5b2bd1;border-color:#7c4dff}
+html:not(.th-lightbase) .filters button{background:#1d0b44;color:#fff;border-color:#5b3fb5}
+html:not(.th-lightbase) .filters button[aria-pressed=true]{background:#7c4dff;border-color:#7c4dff}
 </style>
 <script src="../assets/theme.js"></script>
 </head>
@@ -97,7 +110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="apps"><div class="wrap">
   <h2 class="sec">The apps</h2>
-  <p class="sub">All 21 are live. Tap any card to open it. Each card says what it does in one line.</p>
+  <p class="sub">Tap any card to open it. Each card says what it does in one line.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>

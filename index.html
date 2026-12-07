@@ -454,7 +454,15 @@ section:not(#home)>.wrap>.tag:first-child,#projects .ptop>div:first-child>.tag:f
  .hstats b,.hstats b.word{font-size:24px}.hstats b.word{font-size:20px}
 }
 @media (min-width:981px){.nav .wrap>.links{margin-left:auto}}
-@media (max-width:560px){#home .roles{margin-top:26px;align-items:center}#home .hstats{margin-top:26px;gap:20px}}
+@media (max-width:560px){#home .roles{margin-top:20px;align-items:center;font-size:12.5px;letter-spacing:.06em;min-height:2.9em;line-height:1.45}#home .hstats{margin-top:20px;gap:20px}}
+#contact .divline{margin:var(--gap) 0 0!important}#contact .divline+.tag{margin-top:calc(var(--gap) - 7px)!important}@media (max-width:560px){#contact .divline+.tag{margin-top:calc(var(--gap) - 5px)!important}}
+/* audit: footer line same width as other dividers, footer text optically centred below it */
+footer::before{max-width:none!important;width:calc(min(1340px,100%) - 2*max(5vw,22px));margin:0 auto calc(var(--gap) - 4px)!important}
+@media (max-width:980px){footer::before{width:calc(min(1200px,100%) - 2*max(5vw,22px))}}
+@media (max-width:560px){footer::before{margin-bottom:calc(var(--gap) - 5px)!important}}
+/* audit: space from the top bar to HOME equals the section gap */
+#home{padding-top:calc(var(--navh,100px) + var(--gap) - 7px)!important}
+@media (max-width:560px){#home{padding-top:calc(var(--navh,100px) + var(--gap) - 5px)!important}}
 </style>
 <script src="assets/theme.js"></script>
 </head>
@@ -726,6 +734,9 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 }
 
 
+
+/* ---------- top bar height for even spacing ---------- */
+(()=>{const n=document.querySelector('.nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f)})();
 </script>
 </body>
 </html>

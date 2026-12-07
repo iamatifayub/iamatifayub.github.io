@@ -34,7 +34,8 @@
   function detect(){
     var txt='';for(var i=0;i<document.styleSheets.length;i++){try{var r=document.styleSheets[i].cssRules;for(var j=0;j<r.length;j++)txt+=r[j].cssText}catch(e){}}
     usesScheme=/light-dark\(/.test(txt);
-    if(!usesScheme){
+    if(usesScheme)root.style.setProperty('color-scheme','dark','important');
+    {
       var c=getComputedStyle(document.body).backgroundColor,m=(c.match(/[\d.]+/g)||[]).map(Number);
       if(m.length>3&&m[3]===0){c=getComputedStyle(root).backgroundColor;m=(c.match(/[\d.]+/g)||[]).map(Number)}
       var L=m.length?0.299*m[0]+0.587*m[1]+0.114*m[2]:255;
@@ -45,7 +46,6 @@
   var btns=[];
   function apply(m){
     if(root.hasAttribute('data-native-light')){root.classList.remove('th-inv');root.classList.toggle('th-lightbase',m==='light');root.setAttribute('data-theme',m);btns.forEach(function(b){b.setAttribute('aria-checked',m==='light')});return}
-    if(usesScheme){root.style.setProperty('color-scheme','dark','important');root.setAttribute('data-base','dark')}
     var base=root.getAttribute('data-base')||'dark';root.classList.toggle('th-inv',m!==base);root.classList.toggle('th-lightbase',base==='light');
     root.setAttribute('data-theme',m);
     if(root.classList.contains('th-inv'))keep();
