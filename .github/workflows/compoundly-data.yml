@@ -21,6 +21,7 @@ jobs:
       - name: Work out scores
         run: |
           python3 compoundly/tools/build.py /tmp/raw /tmp/out
+          python3 compoundly/tools/aum.py /tmp/out/funds.json compoundly/data/funds.json
           test "$(python3 -c "import json;print(len(json.load(open('/tmp/out/funds.json'))['funds']))")" -gt 500
           rsync -a --delete /tmp/out/ compoundly/data/
       - name: Save if anything changed
