@@ -23,7 +23,9 @@
   /* contrast for boxes and pills that would otherwise blend into the page */
   '.th-box{background-color:var(--th-tint)!important}',
   ':root{--th-tint:rgba(196,170,255,.085)}',
-  ':root.th-lightbase{--th-tint:rgba(124,77,255,.07)}'
+  ':root.th-lightbase{--th-tint:rgba(124,77,255,.07)}',
+  /* brand reds keep their true colour in the light look */
+  'html.th-inv .th-keep{filter:invert(1) hue-rotate(180deg)}'
   ].join('\n');
   var st=document.createElement('style');st.textContent=css;(document.head||root).appendChild(st);
 
@@ -45,6 +47,7 @@
     if(usesScheme){root.style.setProperty('color-scheme','dark','important');root.setAttribute('data-base','dark')}
     var base=root.getAttribute('data-base')||'dark';root.classList.toggle('th-inv',m!==base);root.classList.toggle('th-lightbase',base==='light');
     root.setAttribute('data-theme',m);
+    if(root.classList.contains('th-inv'))keep();
     btns.forEach(function(b){b.setAttribute('aria-checked',m==='light');b.setAttribute('aria-label','Theme: '+(m==='light'?'Light':'Dark')+'. Click to switch')});
   }
   function make(){
@@ -54,6 +57,16 @@
     btns.push(b);return b;
   }
 
+  /* keep brand reds (logos in text, warning colours) true in the inverted light look */
+  function keep(){
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){var e=all[i];if(e.classList.contains('th-keep')||e.closest('.th-keep,.ts,img,svg,canvas'))continue;
+      var own=false;for(var c=e.firstChild;c;c=c.nextSibling)if(c.nodeType===3&&c.nodeValue.trim()){own=true;break}
+      if(!own)continue;var s=getComputedStyle(e);if((s.webkitBackgroundClip==='text'||s.backgroundClip==='text')&&/(255|2[0-4]\d), ?\d{1,2}\d?, ?\d/.test(s.backgroundImage)){e.classList.add('th-keep');continue}var m=(s.color.match(/[\d.]+/g)||[]).map(Number);if(m.length<3)continue;
+      var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,sat=d===0?0:d/(1-Math.abs(2*l-1));if(sat<.5||d<.25)continue;
+      var h=0;if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);if(h<0)h+=360;
+      if(h<=25||h>=335){var bg=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(bg.length>3&&bg[3]===0||bg.length===0)e.classList.add('th-keep')}}
+  }
   /* tint boxes/pills whose fill is almost invisible */
   var busy=false;
   function tint(){
@@ -75,7 +88,7 @@
     var slot=document.getElementById('themeSlot');
     if(slot)slot.appendChild(make());else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
     apply(get());tint();
-    try{new MutationObserver(function(){tint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+    try{new MutationObserver(function(){tint();if(root.classList.contains('th-inv'))keep()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

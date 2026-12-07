@@ -459,7 +459,7 @@ section:not(#home)>.wrap>.tag:first-child,#projects .ptop>div:first-child>.tag:f
 <script src="assets/theme.js"></script>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas><div class="veil"></div>
+<canvas id="bg" aria-hidden="true" data-noinvert></canvas><div class="veil"></div>
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#home"><b>Atif Ayub</b><span>PEOPLE &amp; DATA | BUSINESS LEADERSHIP | CONSUMER TECH | FINTECH</span></a>
@@ -596,7 +596,7 @@ $('#yr').textContent=new Date().getFullYear();
   function frame(t){
     mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;rot+=reduce?0:.0016;
     cx.clearRect(0,0,W,H);
-    const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    const LT=document.documentElement.classList.contains('th-inv');const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);if(LT){g.addColorStop(0,'#e9dcff');g.addColorStop(.5,'#f4edff');g.addColorStop(1,'#fbf8ff')}else{g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b')}cx.fillStyle=g;cx.fillRect(0,0,W,H);
     const small=W<760;
     const R=Math.min(W,H)*(small?.34:.3)*(1-scrollK*.12);
     const ox=(small?W*.66:W*.75)-scrollK*W*(small?.1:.22)+mx*30,oy=H*(small?.3:.5)+my*24;
@@ -605,16 +605,16 @@ $('#yr').textContent=new Date().getFullYear();
     const alpha=small?.55:(1-scrollK*.45);
     // links between near points
     cx.lineWidth=.6;
-    for(let i=0;i<P.length;i+=2){const a=P[i];for(let j=i+1;j<Math.min(P.length,i+14);j++){const b=P[j];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<R*.24){cx.strokeStyle=`rgba(167,123,255,${(.16*(1-d/(R*.24))*(a[2]+b[2])/2*alpha).toFixed(3)})`;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}}}
-    for(const p of P){const tw=.55+.45*Math.sin(t*.002+p[4]);const front=p[3]<0;cx.fillStyle=`rgba(${front?'230,215,255':'150,110,240'},${((front?.85:.35)*tw*alpha).toFixed(3)})`;const s=(front?1.9:1.2)*p[2];cx.beginPath();cx.arc(p[0],p[1],s,0,6.283);cx.fill()}
+    for(let i=0;i<P.length;i+=2){const a=P[i];for(let j=i+1;j<Math.min(P.length,i+14);j++){const b=P[j];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<R*.24){cx.strokeStyle=`rgba(${LT?'124,77,255':'167,123,255'},${(.16*(1-d/(R*.24))*(a[2]+b[2])/2*alpha).toFixed(3)})`;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}}}
+    for(const p of P){const tw=.55+.45*Math.sin(t*.002+p[4]);const front=p[3]<0;cx.fillStyle=`rgba(${LT?(front?'98,60,210':'150,110,240'):(front?'230,215,255':'150,110,240')},${((front?.85:.35)*tw*alpha).toFixed(3)})`;const s=(front?1.9:1.2)*p[2];cx.beginPath();cx.arc(p[0],p[1],s,0,6.283);cx.fill()}
     // orbiting work icons
     const O=orbit.map(o=>{o.a+=reduce?0:o.sp;const x=Math.cos(o.a)*o.r,z=Math.sin(o.a)*o.r,y=Math.sin(o.a)*o.tilt*o.r*.5;return{o,p:proj(x,y,z,R,ox,oy)}}).sort((a,b)=>b.p[3]-a.p[3]);
     for(const {o,p} of O){
       const f=p[2],sz=(small?18:26)*f,al=(p[3]<0?1:.5)*alpha*(1-scrollK*.75);
       cx.strokeStyle=`rgba(167,123,255,${(.12*al).toFixed(3)})`;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p[0],p[1]);cx.stroke();
       const gl=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],sz*1.6);gl.addColorStop(0,`rgba(167,123,255,${(.45*al).toFixed(3)})`);gl.addColorStop(1,'rgba(167,123,255,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(p[0],p[1],sz*1.6,0,6.283);cx.fill();
-      cx.fillStyle=`rgba(30,10,70,${(.85*al).toFixed(3)})`;cx.strokeStyle=`rgba(220,203,255,${(.55*al).toFixed(3)})`;cx.lineWidth=1;cx.beginPath();cx.arc(p[0],p[1],sz*.78,0,6.283);cx.fill();cx.stroke();
-      cx.globalAlpha=al;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+      cx.fillStyle=LT?`rgba(255,255,255,${(.92*al).toFixed(3)})`:`rgba(30,10,70,${(.85*al).toFixed(3)})`;cx.strokeStyle=LT?`rgba(124,77,255,${(.45*al).toFixed(3)})`:`rgba(220,203,255,${(.55*al).toFixed(3)})`;cx.lineWidth=1;cx.beginPath();cx.arc(p[0],p[1],sz*.78,0,6.283);cx.fill();cx.stroke();
+      cx.globalAlpha=al;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=LT?'#2b1060':'#fff';
       if(o.ic.startsWith('img:')){const im=IMG[o.ic.slice(4)];if(im.complete&&im.naturalWidth){const rr=sz*.7;cx.save();cx.beginPath();cx.arc(p[0],p[1],rr,0,6.283);cx.clip();cx.drawImage(im,p[0]-rr,p[1]-rr,rr*2,rr*2);cx.restore()}}
       else if(o.ic==='UPI'){cx.font=`900 ${Math.round(sz*.42)}px Ubuntu,sans-serif`;cx.fillText('UPI',p[0],p[1]+1)}
       else{cx.font=`${Math.round(sz*.8)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Ubuntu,sans-serif`;cx.fillText(o.ic,p[0],p[1]+1)}
@@ -623,7 +623,7 @@ $('#yr').textContent=new Date().getFullYear();
     }
     // pulses: orders and users flowing from the network to each product
     pulses=pulses.filter(q=>q.k<1);
-    for(const q of pulses){q.k+=.018;const m=O.find(e=>e.o===q.o);if(!m)continue;const x=ox+(m.p[0]-ox)*q.k,y=oy+(m.p[1]-oy)*q.k;cx.fillStyle=`rgba(255,255,255,${(Math.sin(q.k*3.14)*.9*alpha).toFixed(3)})`;cx.beginPath();cx.arc(x,y,2.2,0,6.283);cx.fill()}
+    for(const q of pulses){q.k+=.018;const m=O.find(e=>e.o===q.o);if(!m)continue;const x=ox+(m.p[0]-ox)*q.k,y=oy+(m.p[1]-oy)*q.k;cx.fillStyle=`rgba(${LT?'124,77,255':'255,255,255'},${(Math.sin(q.k*3.14)*.9*alpha).toFixed(3)})`;cx.beginPath();cx.arc(x,y,2.2,0,6.283);cx.fill()}
     if(!reduce&&!document.hidden)requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
