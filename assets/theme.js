@@ -44,6 +44,7 @@
 
   var btns=[];
   function apply(m){
+    if(root.hasAttribute('data-native-light')){root.classList.remove('th-inv');root.classList.toggle('th-lightbase',m==='light');root.setAttribute('data-theme',m);btns.forEach(function(b){b.setAttribute('aria-checked',m==='light')});return}
     if(usesScheme){root.style.setProperty('color-scheme','dark','important');root.setAttribute('data-base','dark')}
     var base=root.getAttribute('data-base')||'dark';root.classList.toggle('th-inv',m!==base);root.classList.toggle('th-lightbase',base==='light');
     root.setAttribute('data-theme',m);

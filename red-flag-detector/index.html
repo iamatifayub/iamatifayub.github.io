@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-native-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gap:clamp(40px,4.5vw,56px);--in:clamp(20px,2.2vw,28px);--bg:#0d0220;--card:rgba(40,16,90,.42);--card2:rgba(255,255,255,.04);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--red:#ff4d6d;--red2:#ff8fa3;--redd:#d81e4f;--green:#3ddc97;--amber:#ffc24b;--r:20px;--f:Ubuntu,system-ui,sans-serif;--mono:"Ubuntu Mono",ui-monospace,monospace}
+:root{--gap:clamp(40px,4.5vw,56px);--in:clamp(20px,2.2vw,28px);--bg:#0d0220;--card:rgba(40,16,90,.42);--card2:rgba(255,255,255,.04);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--red:#e23744;--red2:#cb202d;--redd:#d81e4f;--green:#3ddc97;--amber:#ffc24b;--r:20px;--f:Ubuntu,system-ui,sans-serif;--mono:"Ubuntu Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -51,19 +51,19 @@ h1 span{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-backgro
 .proof b{font-weight:500;display:block;font-size:15px}
 .proof small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .proof .ic{width:36px;height:36px;margin-top:0;border-radius:9px;display:grid;place-items:center;flex:none;font-size:15px}
-.ic.r{background:rgba(255,77,109,.18)}.ic.g{background:rgba(61,220,151,.16)}
+.ic.r{background:rgba(226,55,68,.18)}.ic.g{background:rgba(61,220,151,.16)}
 .proof .pv{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.1)}.proof .pv .ic{background:rgba(61,220,151,.2)}
 .proof .pg{border-color:rgba(255,194,75,.45);background:rgba(255,194,75,.09)}.proof .pg .ic{background:rgba(255,194,75,.2)}
-.proof .pl2{border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.1)}.proof .pl2 .ic{background:rgba(255,77,109,.2)}
+.proof .pl2{border-color:rgba(226,55,68,.5);background:rgba(226,55,68,.1)}.proof .pl2 .ic{background:rgba(226,55,68,.2)}
 
 /* ---------- input box ---------- */
 .box{padding:22px}
 .ready{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin:-4px 0 16px;border-radius:16px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);font-size:14.5px}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);margin-bottom:16px}
 .tabs button{flex:1;border:0;background:none;color:var(--muted);font:500 14px var(--f);padding:9px 8px;border-radius:99px;cursor:pointer}
-.tabs button[aria-selected=true]{background:rgba(255,77,109,.18);color:#fff}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:1.5px dashed rgba(255,143,163,.45);border-radius:16px;cursor:pointer;text-align:center;padding:18px;transition:background .2s}
-.drop:hover,.drop.over{background:rgba(255,77,109,.08)}
+.tabs button[aria-selected=true]{background:rgba(226,55,68,.18);color:#fff}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:1.5px dashed rgba(203,32,45,.45);border-radius:16px;cursor:pointer;text-align:center;padding:18px;transition:background .2s}
+.drop:hover,.drop.over{background:rgba(226,55,68,.08)}
 .drop span{color:var(--muted);font-size:13.5px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs img{width:54px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
@@ -75,7 +75,7 @@ textarea{min-height:170px;resize:vertical;font:13.5px/1.5 var(--mono)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .btn{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:99px;padding:10px 16px;font:500 14px var(--f);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--red2)}
-.btn.main{border:0;background:linear-gradient(90deg,var(--red),var(--redd));box-shadow:0 8px 24px rgba(255,77,109,.28)}
+.btn.main{border:0;background:linear-gradient(90deg,var(--red),var(--redd));box-shadow:0 8px 24px rgba(226,55,68,.28)}
 .btn.main:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.link{border:0;background:none;color:var(--red2);padding:10px 4px}
@@ -127,9 +127,9 @@ textarea{min-height:170px;resize:vertical;font:13.5px/1.5 var(--mono)}
 .flags div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .flags h4{margin:0 0 6px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:13px;color:#fff;text-decoration:none;border:1px solid var(--line);background:var(--card2)}
-.chip.r{border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
+.chip.r{border-color:rgba(226,55,68,.5);background:rgba(226,55,68,.12)}
 .chip.g{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.1)}
-.serious{margin-top:18px;padding:20px 22px;border-color:rgba(255,77,109,.6);background:rgba(120,10,40,.45)}
+.serious{margin-top:18px;padding:20px 22px;border-color:rgba(226,55,68,.6);background:rgba(120,10,40,.45)}
 .serious h3{font-size:20px}.serious p{margin:8px 0 0}
 .serious ul{margin:10px 0 0;padding-left:20px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
@@ -158,7 +158,7 @@ textarea{min-height:170px;resize:vertical;font:13.5px/1.5 var(--mono)}
 .bub{max-width:88%;width:fit-content;margin-top:7px;padding:7px 11px;border-radius:14px;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
 .bub small{display:block;font-size:11px;color:var(--muted);margin-bottom:1px}
 .bub.in{background:rgba(255,255,255,.08);border-bottom-left-radius:4px}
-.bub.out{margin-left:auto;background:rgba(255,77,109,.16);border-bottom-right-radius:4px}
+.bub.out{margin-left:auto;background:rgba(226,55,68,.16);border-bottom-right-radius:4px}
 .bub.none{margin-left:auto;background:none;border:1px dashed rgba(255,255,255,.25);color:var(--muted);font-style:italic}
 .bub mark{background:rgba(255,194,75,.28);color:#fff;border-radius:4px;padding:0 2px}
 details.more{margin-top:10px}
@@ -188,6 +188,23 @@ footer{padding:calc(var(--gap)/2) 0 46px;border-top:1px solid var(--line);color:
 :focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 .card>:last-child{margin-bottom:0}.card>:first-child{margin-top:0}
 .card,.proof div{text-box:trim-both cap alphabetic}
+
+/* native light theme (keeps the true Zomato red) */
+html[data-theme=light]{--bg:#fbf6ff;--card:rgba(124,77,255,.07);--card2:rgba(124,77,255,.06);--line:rgba(91,63,181,.2);--muted:#5f5480}
+html[data-theme=light] body{color:#1d1240;background:radial-gradient(circle at 75% 25%,#efe4ff 0,#f7f1ff 45%,#fdfbff 90%)}
+html[data-theme=light] .top{background:rgba(251,246,255,.82)}
+html[data-theme=light] .logo,html[data-theme=light] .top nav a:hover,html[data-theme=light] .back:hover,html[data-theme=light] .tabs button[aria-selected=true],html[data-theme=light] .chip,html[data-theme=light] .bub mark{color:#1d1240}
+html[data-theme=light] .lede,html[data-theme=light] .tl .pl,html[data-theme=light] .logic ul,html[data-theme=light] .two ol,html[data-theme=light] .tc .hw b,html[data-theme=light] .why,html[data-theme=light] .pt .d{color:#3b2f5c}
+html[data-theme=light] .proof div{background:rgba(255,255,255,.85)}
+html[data-theme=light] .jump a{background:rgba(255,255,255,.92)}
+html[data-theme=light] input[type=text],html[data-theme=light] textarea{background:#fff;color:#1d1240}
+html[data-theme=light] .btn{color:#1d1240}
+html[data-theme=light] [style*=e7defa],html[data-theme=light] [style*=E7DEFA]{color:#3b2f5c!important}
+html[data-theme=light] .col b{color:#3b2f5c!important}
+html[data-theme=light] .lvl{color:rgba(29,18,64,.45)!important}
+html[data-theme=light] .col{background:rgba(124,77,255,.05)}
+html[data-theme=light] .col b,html[data-theme=light] .why b{color:#3b2f5c}
+html[data-theme=light] .lvl{color:rgba(29,18,64,.45)}
 </style>
 <script src="../assets/theme.js"></script>
 </head>
