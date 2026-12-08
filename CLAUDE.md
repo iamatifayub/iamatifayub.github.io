@@ -20,3 +20,19 @@
 - Long lines must fit on one line on a phone where possible (shorten words or size slightly down), never break awkwardly
 - Correct English only, Capitalise Every Word in labels; when Atif repeats an instruction it means once
 - Check every change on laptop, iPhone 13 and a small phone, dark and light, after the page has settled, before saying done
+
+# Theme And Pill Rules (All Apps, Built Into assets/theme.js)
+- One shared file, assets/theme.js, controls light/dark, pills, text colour and capitals for the homepage and every app. Change rules there, not in each app
+- Pills: only option groups (filters, tabs, choices) get the sliding pill. Action buttons (like Ask A Question) never do
+- Pill size everywhere, both modes: 28px tall, the word plus at most 10px on each side, centred exactly on the text, never past the group edge. Two-line options get a taller pill
+- Dark mode pill: white glass (bright rim, top shine, soft shadow) with near-black text. Light mode pill: deep purple glass with white text
+- Homepage top menu uses the same slim pill (28px) drawn inside its link, so menu spacing never moves
+- Dark mode text: white for main text, 85% white for small helper text, headings bold. Brand colours stay (Red Flag red, Tara gold, Compoundly green)
+- Light mode is the dark page inverted; any dark-mode-only rule must be written as html:not(.th-inv):not([data-theme=light])
+- After any theme change: bump theme.js?v= in every page (public repo and private site-src) and check light and dark, phone and desktop
+
+# Speed Rules
+- Never scan the whole page on every small change (typing text, animations). Full scans only when new elements appear
+- Never let code react to class changes it makes itself (that creates a loop that runs every frame)
+- Cache anything that does not change between animation frames (gradients, sizes)
+- Before and after any clean-up: compare element positions and screenshots of every live page, light and dark, phone and desktop. Nothing may move

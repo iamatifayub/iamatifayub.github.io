@@ -1,5 +1,16 @@
 /* Shared light/dark theme switch for iamatifayub.github.io and every app.
    One choice (localStorage "theme") is shared across the whole site. */
+/* RULEBOOK (read before changing anything; see CLAUDE.md "Theme And Pill Rules")
+   1 Theme      dark is the base look; light mode = the dark page inverted (html.th-inv). Apps with data-native-light draw their own light look
+   2 Pills      any group of 2+ buttons/tabs/links with exactly one selected gets ONE sliding pill (.lg-th) per group:
+                28px tall, word width + 10px each side, centred on the text, never past the group edge; 2-line options get a taller pill
+                dark mode: white glass + near-black text   light mode: deep purple glass + white text
+   3 Text       dark mode on live pages: light neutral text -> white (bright) or 85% white (soft); brand colours (red, gold, green) kept; h1-h4 bold
+   4 Caps       live pages: short labels, headings, buttons, tags get Every Word Capitalised
+   5 Boxes      near-invisible rounded bordered boxes get a faint tint (.th-box)
+   6 Speed      never rescan the whole page on every tiny change: full scans run only when elements are added; text-only edits recheck just
+                the touched element; class watcher reacts only to a real selected/unselected change on an option
+   New app: use real <button>/<a>/role=tab options and mark the chosen one (aria-pressed/aria-selected/class on) - the pill appears by itself */
 (function(){
   var KEY='theme',root=document.documentElement;
   /* dark is the default on every new visit; a light choice lasts only while this tab stays open */
@@ -96,27 +107,28 @@
 
   function isRed(m){if(m.length<3)return false;var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.25)return false;var l=(mx+mn)/2,sat=d/(1-Math.abs(2*l-1));if(sat<.5)return false;var h=mx===r?60*(((g-b)/d)%6):mx===g?60*((b-r)/d+2):60*((r-g)/d+4);if(h<0)h+=360;return h<=25||h>=335}
   /* keep brand reds (logos in text, warning colours) true in the inverted light look */
-  function keep(){
-    var all=document.body.getElementsByTagName('*');
-    for(var i=0;i<all.length;i++){var e=all[i];if(e.classList.contains('th-keep')||e.closest('.th-keep,.ts,img,svg,canvas'))continue;
+  function keep(){var all=document.body.getElementsByTagName('*');for(var i=0;i<all.length;i++)keepOne(all[i])}
+  function keepOne(e){
+    {if(e.classList.contains('th-keep')||e.closest('.th-keep,.ts,img,svg,canvas'))return;
       var own=false;for(var c=e.firstChild;c;c=c.nextSibling)if(c.nodeType===3&&c.nodeValue.trim()){own=true;break}
-      if(!own)continue;var s=getComputedStyle(e);if(s.webkitBackgroundClip==='text'||s.backgroundClip==='text'){var cs=s.backgroundImage.match(/rgba?\([^)]*\)/g)||[],red=cs.length>0;for(var k=0;k<cs.length;k++){if(!isRed((cs[k].match(/[\d.]+/g)||[]).map(Number))){red=false;break}}if(red)e.classList.add('th-keep');continue}var m=(s.color.match(/[\d.]+/g)||[]).map(Number);if(m.length<3)continue;
-      var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,sat=d===0?0:d/(1-Math.abs(2*l-1));if(sat<.5||d<.25)continue;
+      if(!own)return;var s=getComputedStyle(e);if(s.webkitBackgroundClip==='text'||s.backgroundClip==='text'){var cs=s.backgroundImage.match(/rgba?\([^)]*\)/g)||[],red=cs.length>0;for(var k=0;k<cs.length;k++){if(!isRed((cs[k].match(/[\d.]+/g)||[]).map(Number))){red=false;break}}if(red)e.classList.add('th-keep');return}var m=(s.color.match(/[\d.]+/g)||[]).map(Number);if(m.length<3)return;
+      var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,sat=d===0?0:d/(1-Math.abs(2*l-1));if(sat<.5||d<.25)return;
       var h=0;if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);if(h<0)h+=360;
       if(h<=25||h>=335){var bg=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(bg.length>3&&bg[3]===0||bg.length===0)e.classList.add('th-keep')}}
   }
   /* tint boxes/pills whose fill is almost invisible */
+  function tintOne(e){if(e.classList.contains('th-box')||e.closest('.ts'))return;
+    var s=getComputedStyle(e),rad=parseFloat(s.borderTopLeftRadius)||0;if(rad<8)return;
+    var bw=parseFloat(s.borderTopWidth)||0,bg=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number),a=bg.length>3?bg[3]:(bg.length?1:0);
+    if(s.backgroundImage!=='none')return;
+    var w=e.offsetWidth,h=e.offsetHeight;if(w<24||h<14)return;
+    if((bw>0&&a<0.06)){e.classList.add('th-box')}}
   var busy=false;
   function tint(){
     if(busy)return;busy=true;
     requestAnimationFrame(function(){
       var all=document.body.getElementsByTagName('*');
-      for(var i=0;i<all.length;i++){var e=all[i];if(e.classList.contains('th-box')||e.closest('.ts'))continue;
-        var s=getComputedStyle(e),rad=parseFloat(s.borderTopLeftRadius)||0;if(rad<8)continue;
-        var bw=parseFloat(s.borderTopWidth)||0,bg=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number),a=bg.length>3?bg[3]:(bg.length?1:0);
-        if(s.backgroundImage!=='none')continue;
-        var w=e.offsetWidth,h=e.offsetHeight;if(w<24||h<14)continue;
-        if((bw>0&&a<0.06)){e.classList.add('th-box')}}
+      for(var i=0;i<all.length;i++)tintOne(all[i]);
       busy=false;
     });
   }
@@ -190,6 +202,7 @@
       var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255*a;if(L<0.45)continue;
       e.__twc=L>=0.82?'tw-w':'tw-s';todo.push([e,e.__twc]);if(/^H[23]$/.test(tn))todo.push([e,'tw-k'])}
     for(var j=0;j<todo.length;j++){var it=todo[j];if(it[1]==='tw-defer'){var g=it[0].parentElement,k=null;if(g)for(var c2=g.firstElementChild;c2;c2=c2.nextElementSibling){if(c2!==it[0]&&c2.__twc){k=c2.__twc;break}}if(k){it[0].__twc=k;it[0].classList.add(k)}continue}it[0].classList.add(it[1])}})}
+  var txq=[],txBusy=false;
   function init(){
     if(location.pathname!=='/'&&location.pathname!=='/index.html')document.documentElement.classList.add('th-app');
     if(document.documentElement.classList.contains('th-app')&&/^\/(tara|compoundly|red-flag-detector|health-policy-ka-sach|resume-to-website|ask-noor|food-by-mood)\//.test(location.pathname)){var mk=function(){var h=document.querySelector('h1');if(h&&!h.closest('.card,.box,[class*=result]')){h.classList.add('th-h1');var n=h.nextElementSibling;if(n&&n.tagName==='P')n.classList.add('th-lede')}[].forEach.call(document.querySelectorAll('a'),function(a){if(/^\s*(←\s*)?(All My Projects|More Apps By Atif)\s*$/.test(a.textContent)&&!/^\/red-flag-detector\//.test(location.pathname))a.classList.add('th-back')});if(!/^\/tara\//.test(location.pathname))[].forEach.call(document.querySelectorAll('main h2,section h2,body>div h2'),function(e){if(!e.closest('.card,.box,details,footer'))e.classList.add('th-h2')});[].forEach.call(document.querySelectorAll('h2'),function(e){if(e.classList.contains('th-h2')||e.closest('details,footer'))return;if(parseFloat(getComputedStyle(e).fontSize)>=23)e.classList.add('th-h2c')})};mk();var gap=function(){var h=document.querySelector('h1.th-h1');if(!h)return;var af=document.querySelector('.th-lede')||h,nx=af.nextElementSibling;while(nx&&!nx.offsetHeight)nx=nx.nextElementSibling;if(!nx){var q=af.parentElement;while(q&&q!==document.body&&!(q.nextElementSibling&&q.nextElementSibling.offsetHeight))q=q.parentElement;nx=q&&q!==document.body?q.nextElementSibling:null}if(!nx||nx.dataset.thg)return;var t=innerWidth<=980?20:24,g=nx.getBoundingClientRect().top-af.getBoundingClientRect().bottom;if(g<-2||g>60)return;nx.dataset.thg=1;nx.style.setProperty('margin-top',(parseFloat(getComputedStyle(nx).marginTop)+t-g)+'px','important')};setTimeout(gap,900);setTimeout(mk,800)}
@@ -203,13 +216,13 @@
         else bar.appendChild(slot)}}
     if(slot){slot.appendChild(make());
       /* if the header is too tight on a phone, let the switch drop to its own line instead of pushing past the screen edge */
-      var fit=function(){var bar2=slot.closest('.ts-right')?slot.closest('.ts-right').parentElement:slot.parentElement;if(!bar2)return;
+      var fit=function(){if(innerWidth<200||innerHeight<100)return;var bar2=slot.closest('.ts-right')?slot.closest('.ts-right').parentElement:slot.parentElement;if(!bar2)return;
         if(slot.getBoundingClientRect().right>document.documentElement.clientWidth-2||bar2.scrollWidth>bar2.clientWidth+1){bar2.style.flexWrap='wrap';bar2.style.rowGap='8px'}};
       fit();addEventListener('resize',fit);addEventListener('load',fit)}
     else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
     apply(get());tint();glass();cap();tw();addEventListener('load',glass);addEventListener('resize',glass);
-    try{new MutationObserver(function(){tint();glass();cap();tw();if(root.classList.contains('th-inv'))keep()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-    try{new MutationObserver(function(){glass()}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['aria-pressed','aria-selected','aria-checked','class']})}catch(e){}
+    try{new MutationObserver(function(ms){var el=false,pill=false;for(var i=0;i<ms.length&&!el;i++){var mm=ms[i],n=mm.addedNodes,r=mm.removedNodes,j;for(j=0;j<n.length;j++)if(n[j].nodeType===1){el=true;break}if(!el)for(j=0;j<r.length;j++)if(r[j].nodeType===1){el=true;break}if(!el&&!pill){var tg=mm.target.nodeType===1?mm.target:mm.target.parentElement;if(tg&&tg.closest&&tg.closest('.lg-grp,button,[role=tab],[role=radio],a[href]'))pill=true}}if(el){tint();glass();cap();tw();if(root.classList.contains('th-inv'))keep();return}for(var x=0;x<ms.length;x++){var tg=ms[x].target.nodeType===1?ms[x].target:ms[x].target.parentElement;if(tg&&tg.closest)txq.push(tg)}if(!txBusy&&txq.length){txBusy=true;requestAnimationFrame(function(){txBusy=false;var q=txq;txq=[];var inv=root.classList.contains('th-inv'),seen=[];for(var x=0;x<q.length;x++){var tg=q[x];if(seen.indexOf(tg)>=0||!tg.isConnected)continue;seen.push(tg);for(var an=tg;an&&an!==document.body;an=an.parentElement)tintOne(an);if(inv){keepOne(tg);var ds=tg.getElementsByTagName('*');for(var y=0;y<ds.length;y++)keepOne(ds[y])}}})}if(pill)glass()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+    try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var mm=ms[i],t=mm.target;if(mm.attributeName!=='class'){glass();return}if(t.classList.contains('lg-th')||t.classList.contains('lg-grp'))continue;if(opt(t)){var o=mm.oldValue||'',ow=/(^|\s)(on|active|sel|selected)(\s|$)/.test(o),nw=/(^|\s)(on|active|sel|selected)(\s|$)/.test(t.className);if(ow!==nw){glass();return}}}}).observe(document.body,{attributes:true,subtree:true,attributeOldValue:true,attributeFilter:['aria-pressed','aria-selected','aria-checked','class']})}catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

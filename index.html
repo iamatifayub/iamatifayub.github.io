@@ -683,7 +683,7 @@ $('#yr').textContent=new Date().getFullYear();
   function frame(t){
     mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;rot+=reduce?0:.0016;
     cx.clearRect(0,0,W,H);
-    const LT=document.documentElement.classList.contains('th-inv');const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);if(LT){g.addColorStop(0,'#e9dcff');g.addColorStop(.5,'#f4edff');g.addColorStop(1,'#fbf8ff')}else{g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b')}cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    const LT=document.documentElement.classList.contains('th-inv');const gk=W+'x'+H+LT;if(frame.gk!==gk){const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);if(LT){g.addColorStop(0,'#e9dcff');g.addColorStop(.5,'#f4edff');g.addColorStop(1,'#fbf8ff')}else{g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b')}frame.gk=gk;frame.g=g}cx.fillStyle=frame.g;cx.fillRect(0,0,W,H);
     const small=W<760;
     const R=Math.min(W,H)*(small?.34:.3)*(1-scrollK*.12);
     const ox=(small?W*.66:W*.75)-scrollK*W*(small?.1:.22)+mx*30,oy=H*(small?.3:.5)+my*24;
