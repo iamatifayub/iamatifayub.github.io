@@ -542,7 +542,7 @@ section#contact>.wrap::before{margin-bottom:calc(2*var(--L))!important}
 
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="assets/icons/favicon-96.png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="apple-mobile-web-app-title" content="Atif Ayub">
-<style id="dark-tweaks">html:not(.th-inv) .skc::before,html:not(.th-inv) .skc::after{display:none!important}html:not(.th-inv) .skc .ski{background:rgba(196,170,255,.06)!important;border:1px solid rgba(200,180,255,.32);color:#cbb8ff!important;box-shadow:none!important}html:not(.th-inv) .links a{font-weight:400!important}</style>
+<style id="dark-tweaks">.skc::before,.skc::after{display:none!important}html.th-inv .skc .ski{background:rgba(124,77,255,.07)!important;border:1px solid rgba(124,77,255,.38);color:#5b2bd0!important;box-shadow:none!important}html:not(.th-inv) .skc .ski{background:rgba(196,170,255,.06)!important;border:1px solid rgba(200,180,255,.32);color:#cbb8ff!important;box-shadow:none!important}html:not(.th-inv) .links a{font-weight:400!important}</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" data-noinvert></canvas><div class="veil"></div>
@@ -688,7 +688,7 @@ $('#yr').textContent=new Date().getFullYear();
     const ox=(small?W*.66:W*.75)-scrollK*W*(small?.1:.22)+mx*30,oy=H*(small?.3:.5)+my*24;
     const ry=rot+mx*.6,rx=-.35+my*.4,cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
     const P=pts.map(p=>{let x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1]*cxr-z*sxr;z=p[1]*sxr+z*cxr;return proj(x,y,z,R,ox,oy).concat(p[3])});
-    const alpha=small?.55:(1-scrollK*.45);
+    const alpha=(small?.55:(1-scrollK*.45))*(LT?.55:1);
     // links between near points
     cx.lineWidth=.6;
     for(let i=0;i<P.length;i+=2){const a=P[i];for(let j=i+1;j<Math.min(P.length,i+14);j++){const b=P[j];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<R*.24){cx.strokeStyle=`rgba(${LT?'124,77,255':'167,123,255'},${(.16*(1-d/(R*.24))*(a[2]+b[2])/2*alpha).toFixed(3)})`;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}}}
