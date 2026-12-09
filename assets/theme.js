@@ -9,6 +9,9 @@
               A page that writes its own text colours opts out with data-own-text on <html>
    4 Caps     live pages: short labels, headings, buttons and tags get Every Word Capitalised
    5 Boxes    rounded boxes with an almost invisible fill get a faint tint (.th-box)
+   6 Glass    pills: a light streak sweeps across the pill as it slides. Cards: a page lists which cards tilt like glass in
+              data-tilt on <html> (a CSS selector); on a laptop they tilt up to 6 degrees toward the mouse with light moving inside.
+              Nothing is added inside the cards. Off on phones and for people who ask for less motion
    Pages with data-native-light (Red Flag Detector, the apps list) were designed light-first; they keep their own light look of
    the shared parts in their own styles.
    SPEED: full scans only when new elements appear; text-only edits recheck just the touched element; the class watcher reacts
@@ -58,6 +61,9 @@
   'html body .lg-th.lg-th::after{background:radial-gradient(ellipse closest-side,rgba(255,255,255,.7) 0%,rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 100%) 72% 118%/62% 70% no-repeat!important}',
   'html body .lg-grp>.lg-on.lg-on:not(.lg-th):not(#lg_a):not(#lg_b),html body .lg-grp>.lg-on.lg-on:not(.lg-th):not(#lg_a):not(#lg_b) *{color:#0d0718!important;-webkit-text-fill-color:#0d0718!important;text-shadow:0 1px 0 rgba(255,255,255,.5)!important}',
   'html[data-theme=light] body .lg-grp>.lg-on.lg-on:not(.lg-th):not(#lg_a):not(#lg_b),html[data-theme=light] body .lg-grp>.lg-on.lg-on:not(.lg-th):not(#lg_a):not(#lg_b) *{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}',
+  /* 6 GLASS: pill light streak, card tilt and light */
+  '.lg-th{overflow:hidden}.lg-th>.gx-sheen{position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.25) 54%,transparent 64%);background-size:260% 100%;background-position:120% 0;opacity:0}.lg-th.gx-move>.gx-sheen{animation:gxSheen .7s cubic-bezier(.3,1,.4,1)}@keyframes gxSheen{0%{background-position:120% 0;opacity:0}20%{opacity:1}100%{background-position:-40% 0;opacity:0}}@media (prefers-reduced-motion:reduce){.lg-th.gx-move>.gx-sheen{animation:none}}',
+  'html body .gx-on.gx-on{background-image:radial-gradient(260px circle at var(--gx-x,50%) var(--gx-y,50%),rgba(255,255,255,.26),rgba(255,255,255,.07) 40%,transparent 70%),var(--gx-bg,none)!important}html[data-theme=light] body .gx-on.gx-on{background-image:radial-gradient(240px circle at var(--gx-x,50%) var(--gx-y,50%),rgba(255,255,255,.75),rgba(255,255,255,.22) 45%,transparent 72%),var(--gx-bg,none)!important}',
   /* app layout helpers shared by the live apps */
   '.lg-grp>:has(>.xs){gap:0!important}#groups button small,#blist button small{text-transform:capitalize!important}.lg-grp>*>.xs{white-space:pre}@media(max-width:600px){.lg-grp>*>.xs{display:none!important}}html.th-app .lg-grp.lg-multi{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}html.th-app .lg-grp.lg-multi>:not(.lg-th):not(#lg_a):not(#lg_b){white-space:normal;text-align:center;justify-content:center;min-width:0}@media(max-width:520px){.two,.three{row-gap:0!important}}.seo-faq>summary{padding-left:var(--faq-pad,0)}',
   'html.th-app input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:20px!important;height:20px!important;min-width:20px;margin:0;border-radius:6px;border:2px solid color-mix(in srgb,currentColor 55%,transparent);background:transparent!important;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}html.th-app input[type=checkbox]:checked{background:#7c4dff!important;border-color:#7c4dff}html.th-app input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg)}html.th-app input[type=checkbox]:focus-visible{outline:2px solid #b18cff;outline-offset:2px}',
@@ -130,6 +136,8 @@
       var ch=cur.offsetHeight,cw=cur.offsetWidth,one=true,L=1e9,R=-1e9,T=1e9,B=-1e9;try{var rg=document.createRange();rg.selectNodeContents(cur);var rs=rg.getClientRects(),tops=[];for(var q=0;q<rs.length;q++){var rq=rs[q];if(rq.width<1||rq.height<1)continue;var tp=Math.round((rq.top+rq.bottom)/2);if(!tops.some(function(v){return Math.abs(v-tp)<6}))tops.push(tp);L=Math.min(L,rq.left);R=Math.max(R,rq.right);T=Math.min(T,rq.top);B=Math.max(B,rq.bottom)}one=tops.length<=1}catch(e){}
       var SL=28,PX=10,gr=g.getBoundingClientRect(),ox=gr.left+g.clientLeft,oy=gr.top+g.clientTop,tl,tt,pw,ph;
       if(R>L&&B>T){var cx=(L+R)/2-ox,cy=(T+B)/2-oy;ph=one?Math.min(SL,Math.max(ch,SL)):Math.min(ch,(B-T)+12);pw=Math.max((R-L)+PX*2,SL);var hm=Math.min(cx-3,g.clientWidth-3-cx);if(hm>0&&pw/2>hm)pw=Math.max(hm*2,(R-L)+8);tl=cx-pw/2;tt=cy-ph/2}else{ph=ch;pw=cw;tl=cur.offsetLeft;tt=cur.offsetTop}
+      var moved=t.__cur&&t.__cur!==cur;t.__cur=cur;
+      if(moved&&t.classList.contains('lg-ok')){if(!t.querySelector('.gx-sheen')){var sh=document.createElement('i');sh.className='gx-sheen';t.appendChild(sh)}t.classList.remove('gx-move');void t.offsetWidth;t.classList.add('gx-move')}
       t.style.left=tl+'px';t.style.top=tt+'px';t.style.width=pw+'px';t.style.height=ph+'px';
       if(!t.classList.contains('lg-ok')){t.classList.add('lg-ok');(function(x){requestAnimationFrame(function(){requestAnimationFrame(function(){x.classList.remove('lg-now')})})})(t)}}
   }
@@ -184,6 +192,18 @@
     var gap=function(){var h=document.querySelector('h1.th-h1');if(!h)return;var af=document.querySelector('.th-lede')||h,nx=af.nextElementSibling;while(nx&&!nx.offsetHeight)nx=nx.nextElementSibling;if(!nx){var q=af.parentElement;while(q&&q!==document.body&&!(q.nextElementSibling&&q.nextElementSibling.offsetHeight))q=q.parentElement;nx=q&&q!==document.body?q.nextElementSibling:null}if(!nx||nx.dataset.thg)return;var t=innerWidth<=980?20:24,g=nx.getBoundingClientRect().top-af.getBoundingClientRect().bottom;if(g<-2||g>60)return;nx.dataset.thg=1;nx.style.setProperty('margin-top',(parseFloat(getComputedStyle(nx).marginTop)+t-g)+'px','important')};
     setTimeout(gap,900);setTimeout(mk,800)}
 
+  /* 6 GLASS: cards listed in data-tilt tilt toward the mouse (laptop only) */
+  function tilt(){var SEL=root.getAttribute('data-tilt');if(!SEL||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var cur=null,raf=0,px=0,py=0;
+    function off(e){e.classList.remove('gx-on');e.style.transform='';e.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';setTimeout(function(){if(e!==cur)e.style.transition=''},520)}
+    document.addEventListener('pointermove',function(ev){var e=ev.target.closest&&ev.target.closest(SEL);
+      if(e!==cur){if(cur)off(cur);cur=e;if(!e)return;var bi=getComputedStyle(e).backgroundImage;e.style.setProperty('--gx-bg',bi==='none'?'none':bi);e.style.transition='transform .1s linear';e.classList.add('gx-on')}
+      if(!e)return;var r=e.getBoundingClientRect();px=(ev.clientX-r.left)/r.width;py=(ev.clientY-r.top)/r.height;
+      if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!cur)return;var mx=Math.min(6,1800/Math.max(r.width,1));
+        cur.style.transform='perspective(900px) rotateX('+((.5-py)*2*mx).toFixed(2)+'deg) rotateY('+((px-.5)*2*mx).toFixed(2)+'deg)';
+        cur.style.setProperty('--gx-x',(px*100).toFixed(1)+'%');cur.style.setProperty('--gx-y',(py*100).toFixed(1)+'%')})},{passive:true});
+    document.addEventListener('pointerleave',function(){if(cur){off(cur);cur=null}})}
+
   var txq=[],txBusy=false;
   function init(){
     appLayout();
@@ -201,7 +221,7 @@
         if(slot.getBoundingClientRect().right>document.documentElement.clientWidth-2||bar2.scrollWidth>bar2.clientWidth+1){bar2.style.flexWrap='wrap';bar2.style.rowGap='8px'}};
       fit();addEventListener('resize',fit);addEventListener('load',fit)}
     else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
-    apply(get());tint();glass();cap();tw();addEventListener('load',glass);addEventListener('resize',glass);
+    apply(get());tint();glass();cap();tw();tilt();addEventListener('load',glass);addEventListener('resize',glass);
     /* new elements: full rescan; text-only edits: recheck just the touched element */
     try{new MutationObserver(function(ms){var el=false,pill=false;for(var i=0;i<ms.length&&!el;i++){var mm=ms[i],n=mm.addedNodes,r=mm.removedNodes,j;for(j=0;j<n.length;j++)if(n[j].nodeType===1){el=true;break}if(!el)for(j=0;j<r.length;j++)if(r[j].nodeType===1){el=true;break}if(!el&&!pill){var tg=mm.target.nodeType===1?mm.target:mm.target.parentElement;if(tg&&tg.closest&&tg.closest('.lg-grp,button,[role=tab],[role=radio],a[href]'))pill=true}}
       if(el){tint();glass();cap();tw();return}
