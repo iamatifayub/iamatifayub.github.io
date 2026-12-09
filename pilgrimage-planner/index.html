@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,21 +7,25 @@
 <meta name="description" content="Plan Char Dham, Vaishno Devi, Tirupati, Ajmer Sharif, Kashi, Golden Temple, Shirdi, Puri or Amarnath: best months, weather warnings, darshan booking, day plan and packing list.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#07231a;--k3:#2a0a12;--k4:#9b1c31}
+html[data-theme=light]{--k1:#000000;--k2:#cde9e0;--k3:#ffe6ee;--k4:#9b1c31}
+
 .months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:20px 0 4px}
 @media(min-width:900px){.months{grid-template-columns:repeat(12,minmax(0,1fr))}}
 .months span{font-size:13px;font-weight:500;text-align:center;padding:7px 0;border-radius:8px;background:var(--line);color:var(--ink)}
-.months span.g{background:var(--ok);color:light-dark(#fff,#07231a)}.months span.x{background:var(--bad);color:light-dark(#fff,#2a0a12)}.months span.now{outline:2px solid var(--acc);outline-offset:1px}
+.months span.g{background:var(--ok);color:light-dark(var(--k1),var(--k2))}.months span.x{background:var(--bad);color:light-dark(var(--k1),var(--k3))}.months span.now{outline:2px solid var(--acc);outline-offset:1px}
 .alert{border-radius:16px;padding:14px 16px;margin:12px 0}
 .day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px}
-.alert b{color:var(--bad)}html[data-theme=light] .alert.p-bad b{color:#9b1c31}.alert.p-ok b{color:var(--ok)}.alert.p-warn b{color:var(--warn)}
+.alert b{color:var(--bad)}html[data-theme=light] .alert.p-bad b{color:var(--k4)}.alert.p-ok b{color:var(--ok)}.alert.p-warn b{color:var(--warn)}
 @media(min-width:521px){.two>.f{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.two>.f>label{margin-bottom:6px}.two>.f>.hint{margin-top:6px}.two{align-items:start}}
 input[type=checkbox]{flex:none}
 
 .day b{white-space:nowrap;color:var(--acc)}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

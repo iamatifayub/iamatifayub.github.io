@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,15 @@
 <meta name="description" content="Type the numbers from your Form 16 and AIS. See your tax in the old and new regime in rupees, which one wins, and the documents you still need.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff}
+html[data-theme=light]{--k1:#000000}
+
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .vs div{border-radius:16px;padding:14px 16px;background:var(--panel)}
-.vs div.win{background:var(--deep);color:#fff}
+.vs div.win{background:var(--deep);color:var(--k1)}
 .vs b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 .docs label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);min-height:44px}
 .docs small{display:block;color:var(--soft)}
@@ -20,7 +24,7 @@
 input[type=checkbox]{flex:none}
 
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

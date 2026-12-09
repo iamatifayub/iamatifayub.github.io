@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,12 @@
 <meta name="description" content="Track attendance, leaves, advances and monthly pay for your maid, cook or driver. Speak in Hinglish: 'Sunita aaj nahi aayi'.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff}
+html[data-theme=light]{--k1:#000000}
+
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal .h{font-size:13px;color:var(--soft);text-align:center}
@@ -21,9 +25,9 @@
 .cal .fut{opacity:.35}
 .pair>button{flex:1 1 140px}
 .mic{border-radius:99px}
-.mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mic.on{background:var(--bad);color:var(--k1);border-color:var(--bad)}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

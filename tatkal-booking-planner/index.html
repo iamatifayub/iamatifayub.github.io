@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,21 +7,25 @@
 <meta name="description" content="The exact Tatkal booking time for your journey, a live countdown, which quota to try and a minute-by-minute checklist with backup options.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#5b2fd0}
+html[data-theme=light]{--k1:#000000;--k2:#d2a6ff}
+
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
-.cd div{background:var(--deep);color:#fff;border-radius:16px;padding:10px;text-align:center;font-size:13px}
+.cd div{background:var(--deep);color:var(--k1);border-radius:16px;padding:10px;text-align:center;font-size:13px}
 .cd b{display:block;font-size:clamp(26px,4vw,36px);font-weight:900;font-variant-numeric:tabular-nums}
 .tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
 .tl b{white-space:nowrap;color:var(--acc)}
 .q{display:grid;gap:10px}
 .q div{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.cd div{background:light-dark(#5b2fd0,var(--deep))}
+.cd div{background:light-dark(var(--k2),var(--deep))}
 .card.w h2{margin-top:0}
 @media(min-width:521px){.two>.f{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.two>.f>label{margin-bottom:6px}.two>.f>.hint{margin-top:6px}.two{align-items:start}}
 input[type=checkbox]{flex:none}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

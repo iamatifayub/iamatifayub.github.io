@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +7,19 @@
 <meta name="description" content="Pick your city, budget, month and the kind of place you like. Get 3 weekend trips within 300 km, with cost and a two-day plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#e3d6ff}
+html[data-theme=light]{--k1:#000000;--k2:#2b1e47}
+
 .trip{border-radius:20px;padding:18px 20px;margin-bottom:14px;background:var(--panel)}
-.trip:first-child{background:var(--deep);color:#fff}.trip:first-child .hint{color:#e3d6ff}.trip:first-child a{color:#fff}
+.trip:first-child{background:var(--deep);color:var(--k1)}.trip:first-child .hint{color:var(--k2)}.trip:first-child a{color:var(--k1)}
 .trip h3{font-size:24px;font-weight:900;margin:2px 0 4px}
 .trip .facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 10px}
 .trip ol{margin:6px 0 0;padding-left:1.2em}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

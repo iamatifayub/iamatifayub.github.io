@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,19 +7,23 @@
 <meta name="description" content="Pick what you are planning and a month. See the best dates from the panchang: tithi, nakshatra, weekday, Kharmas and Rahu kaal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff}
+html[data-theme=light]{--k1:#000000}
+
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
 .cal .h{font-size:13px;color:var(--soft);text-align:center}
 .cal div.d{border-radius:10px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:500;background:var(--bg)}
-.cal div.s3{background:var(--deep);color:#fff}.cal div.s2{background:var(--mid);color:#fff}.cal div.s1{background:var(--line)}.cal .x{color:var(--soft);text-decoration:line-through}
+.cal div.s3{background:var(--deep);color:var(--k1)}.cal div.s2{background:var(--mid);color:var(--k1)}.cal div.s1{background:var(--line)}.cal .x{color:var(--soft);text-decoration:line-through}
 .dt{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
 .dt .when{font-weight:900;font-size:20px;color:var(--acc);white-space:nowrap}
 .dt small{color:var(--soft);font-size:14px}
 @media(max-width:520px){.bar{flex-wrap:nowrap!important}.bar a{font-size:14px}.ts-right{gap:8px!important}.ts-slot{margin-left:0!important}}
 .lg2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.lg2+.hint{margin:8px 0 0}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">
@@ -33,7 +37,7 @@
     <div class="f"><label for="what">Occasion</label><select id="what"></select></div>
     <div class="two"><div class="f"><label for="mon">Month</label><input type="month" id="mon"></div><div class="f"><label for="city">City</label><select id="city"></select></div></div>
     <div class="cal" id="cal"></div>
-    <div class="lg2"><span class="pill" style="background:var(--deep);color:#fff">Best</span><span class="pill" style="background:var(--mid);color:#fff">Good</span><span class="pill" style="background:var(--line);color:var(--acc)">Okay</span></div><p class="hint">Crossed-out days fall on Amavasya, a Rikta tithi or Kharmas</p>
+    <div class="lg2"><span class="pill" style="background:var(--deep);color:var(--on-deep)">Best</span><span class="pill" style="background:var(--mid);color:var(--on-deep)">Good</span><span class="pill" style="background:var(--line);color:var(--acc)">Okay</span></div><p class="hint">Crossed-out days fall on Amavasya, a Rikta tithi or Kharmas</p>
   </div>
   <div class="card w sticky" aria-live="polite"><h2 id="rh">Best dates</h2><div id="out"></div></div>
 </div></section>

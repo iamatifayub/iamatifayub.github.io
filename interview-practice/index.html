@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,15 @@
 <meta name="description" content="Mock interviews for bank PO, MBA, startup operations and fresher HR rounds. Answer by typing or speaking and get simple feedback in Hinglish.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
-.qbox{background:var(--deep);color:#fff;border-radius:20px;padding:clamp(18px,3vw,28px)}
-.qbox .hint{color:#e3d6ff}
-.qbox h2{color:#fff;font-size:clamp(22px,3vw,30px)}
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#e3d6ff}
+html[data-theme=light]{--k1:#000000;--k2:#2b1e47}
+
+.qbox{background:var(--deep);color:var(--k1);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.qbox .hint{color:var(--k2)}
+.qbox h2{color:var(--k1);font-size:clamp(22px,3vw,30px)}
 .timer{font-variant-numeric:tabular-nums;font-weight:700}
 .fb .pill{min-width:54px;text-align:center}
 .sc{align-items:center}
@@ -19,9 +23,9 @@
 #out .empty{text-align:left;padding:6px 0}
 @media(max-width:520px){.acts>button{flex:1 1 100%}}
 .fb{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
-.mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mic.on{background:var(--bad);color:var(--k1);border-color:var(--bad)}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

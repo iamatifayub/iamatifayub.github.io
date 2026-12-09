@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <!--seo-->
@@ -26,11 +26,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--in);counter-reset:s}
 .steps .card{position:relative;padding-top:58px}
-.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:clamp(18px,2.6vw,28px);width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:clamp(18px,2.6vw,28px);width:28px;height:28px;border-radius:50%;background:var(--deep);color:var(--on-deep);font-weight:700;display:grid;place-items:center;font-size:15px}
 .steps p{margin:0;color:var(--soft)}
 .go{display:grid;gap:20px}
 .bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
@@ -44,12 +44,13 @@
 @media(max-width:560px){.feat{grid-template-columns:1fr}}
 .feat .card h3{margin-bottom:4px}
 .feat .card p{margin:0;color:var(--soft)}
-.only{display:inline-block;margin-top:18px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+:root{--chip:#ffffff1f;--chip-line:#ffffff40}:root:where(.th-own[data-theme=light]){--chip:rgba(0,0,0,.122);--chip-line:rgba(0,0,0,.251)}
+.only{display:inline-block;margin-top:18px;background:var(--chip);border:1px solid var(--chip-line);color:var(--bright);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
 .sub{margin:0 0 18px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.bots{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.bots .btn{font-size:14px;padding:8px 10px}}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +7,24 @@
 <meta name="description" content="A short daily rashifal from your own birth Moon sign, using today's Moon transit, read aloud in Hindi or English.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
-.day{background:var(--deep);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px)}
-.day .hint{color:#e3d6ff}
-.day h2{color:#fff}
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#e3d6ff;--k3:rgba(255,255,255,0.078)}
+html[data-theme=light]{--k1:#000000;--k2:#2b1e47;--k3:rgba(0,0,0,0.078)}
+
+.day{background:var(--deep);color:var(--k1);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.day .hint{color:var(--k2)}
+.day h2{color:var(--k1)}
 .day p.say{font-size:19px;line-height:1.6;margin:10px 0 16px;font-family:Ubuntu,'Noto Sans Devanagari',sans-serif}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.facts div{background:#ffffff14;border-radius:16px;padding:10px 12px;font-size:14px}
+.facts div{background:var(--k3);border-radius:16px;padding:10px 12px;font-size:14px}
 .facts b{display:block;font-size:18px}
-.day button{background:#fff;color:var(--deep);border-color:#fff}
-html.th-inv .day #speak,html.th-inv .day #copy{color:#000}
-.day button[aria-pressed=true]{background:var(--mid);color:#fff;border-color:var(--mid)}
+.day button{background:var(--k1);color:var(--deep);border-color:var(--k1)}
+html[data-theme=light] .day #speak,html[data-theme=light] .day #copy{color:#ffffff}
+.day button[aria-pressed=true]{background:var(--mid);color:var(--k1);border-color:var(--mid)}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

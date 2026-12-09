@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,12 @@
 <meta name="description" content="Pick your fast (Navratri, Ekadashi, Shivratri, Karva Chauth, Ramzan and more) and see what you can eat, what to avoid, simple recipes and where to order.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#a3243b}
+html[data-theme=light]{--k1:#a3243b}
+
 .fasts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .yn>div{border-radius:20px;padding:16px 18px}
@@ -17,9 +21,9 @@
 .rec{border-top:1px solid var(--line);padding:14px 0}
 .rec ol{margin:6px 0 0;padding-left:1.2em}
 @media(max-width:600px){.yn{grid-template-columns:1fr}}
-.p-bad h2{color:inherit}html[data-theme=light] .p-bad h2{color:#a3243b!important}
+.p-bad h2{color:inherit}html[data-theme=light] .p-bad h2{color:var(--k1)!important}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,15 @@
 <meta name="description" content="Give a budget and a vibe; get a date night plan with a backup ready, a budget split, a timeline and one-tap search links.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff;--k2:#e3d6ff}
+html[data-theme=light]{--k1:#000000;--k2:#2b1e47}
+html[data-theme=light] .plan.a{--deep:#7c4dff;--k1:#ffffff;--k2:#e3d6ff} /* the top plan keeps its dark colours in light mode */
+
 .plan{border-radius:20px;padding:18px 20px;margin-bottom:var(--in)}
-.plan.a{background:var(--deep);color:#fff}.plan.a .hint{color:#e3d6ff}.plan.a a.btn{background:#fff;color:var(--deep);border-color:#fff}
+.plan.a{background:var(--deep);color:var(--k1)}.plan.a .hint{color:var(--k2)}.plan.a a.btn{background:var(--k1);color:var(--deep);border-color:var(--k1)}
 .plan.b{background:var(--panel)}
 .plan h3{font-size:22px;font-weight:900;line-height:1.25;margin:4px 0 6px}
 .plan .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -21,7 +26,7 @@
 .split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0}
 .split i{display:block;height:100%}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">

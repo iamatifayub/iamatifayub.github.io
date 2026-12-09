@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-own-light>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +7,22 @@
 <meta name="description" content="Snap or type a question from your NCERT book. Get the method step by step, the chapter it comes from, and a ready prompt to ask Claude for the full answer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=1796842024">
 <style>
+/* COLOURS: every colour of this page, once for dark and once for light */
+:root{--k1:#ffffff}
+html[data-theme=light]{--k1:#000000}
+
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:16px}
-.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:var(--k1);display:grid;place-items:center;font-weight:700;font-size:14px}
 input[type=file]{padding:6px 8px}
-input[type=file]::file-selector-button{font:500 15px Ubuntu,sans-serif;min-height:34px;padding:6px 16px;margin-right:12px;border-radius:99px;border:1px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
+input[type=file]::file-selector-button{font:500 15px Ubuntu,sans-serif;min-height:34px;padding:6px 16px;margin-right:12px;border-radius:99px;border:1px solid var(--deep);background:var(--deep);color:var(--k1);cursor:pointer}
 .sw{display:grid}.sw>ol{grid-area:1/1;align-content:start}.sw>ol[hidden-l]{visibility:hidden}
 .steps li.nt{counter-increment:none;border:0;padding:0 2px;font-size:14px;color:var(--soft)}.steps li.nt::before{display:none}
 .bar2{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar2 i{display:block;height:100%;width:0;background:var(--acc)}
 </style>
-<script src="../assets/theme.js?v=1796830667"></script>
+<script src="../assets/theme.js?v=1796842024"></script>
 </head>
 <body>
 <header class="band top"><div class="wrap">
