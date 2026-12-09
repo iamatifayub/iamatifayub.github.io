@@ -30,7 +30,8 @@
 - Homepage project tags: category tags (Astrology, Money, Love...) look exactly like Coming Soon. "Live" tag (was Live Now) is light green dewdrop glass with black text and a green dot, same in both modes
 - Homepage top menu uses the same slim pill (28px) drawn inside its link, so menu spacing never moves
 - Dark mode text: white for main text, 85% white for small helper text, headings bold. Brand colours stay (Red Flag red, Tara gold, Compoundly green)
-- Light mode is the dark page inverted; any dark-mode-only rule must be written as html:not(.th-inv):not([data-theme=light])
+- Light mode is built by the light engine in assets/theme.js: every colour gets the value the old invert flip showed, with no page filter, so exact colours (like red #FC0303) never distort. Write pages once, dark. Add class th-keep to anything that must keep its true colour in light mode. Dark-mode-only rules: html:not(.th-inv):not([data-theme=light])
+- Red is #FC0303 everywhere
 - After any theme change: bump theme.js?v= in every page (public repo and private site-src) and check light and dark, phone and desktop
 
 # Speed Rules

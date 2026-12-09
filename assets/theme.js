@@ -1,7 +1,9 @@
 /* Shared light/dark theme switch for iamatifayub.github.io and every app.
    One choice (localStorage "theme") is shared across the whole site. */
 /* RULEBOOK (read before changing anything; see CLAUDE.md "Theme And Pill Rules")
-   1 Theme      light is the default on load; dark is the base look; light mode = the dark page inverted (html.th-inv). Apps with data-native-light draw their own light look
+   1 Theme      light is the default on load; pages are written once, dark. Light mode (html.th-inv) is built by the LIGHT ENGINE:
+                each colour gets the value the old flip showed, with no page filter, so true colours (reds, logos, images) never distort.
+                Mark a part to keep its true colour with class th-keep. Apps with data-native-light draw their own light look
    2 Pills      any group of 2+ buttons/tabs/links with exactly one selected gets ONE sliding pill (.lg-th) per group:
                 28px tall, word width + 10px each side, centred on the text, never past the group edge; 2-line options get a taller pill
                 both modes: Pearl drop white glass + near-black text (crisp rim, top-left shine, bottom glow)
@@ -35,6 +37,7 @@
   '.ts-float{position:fixed;right:16px;bottom:16px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.35)}',
   /* light look for dark-only pages: a lighter twin of the dark design */
   'html.th-inv{filter:invert(1) hue-rotate(180deg);background:#0b011b}',
+  'html.th-nt *,html.th-nt *::before,html.th-nt *::after{transition:none!important}',
   'html.th-inv img,html.th-inv video,html.th-inv picture,html.th-inv .ts,html.th-inv [data-noinvert],html.th-inv .flag,html.th-inv .lg,html.th-inv .ski,html.th-inv .crest.k,html.th-inv iframe,html.th-inv [data-noinvert]{filter:invert(1) hue-rotate(180deg)}',
   /* content previews (like a resume or website preview) keep their real colours */
   'html.th-inv [data-noinvert] img,html.th-inv [data-noinvert] video{filter:none}',
@@ -94,12 +97,80 @@
     }
   }
 
+
+  /* ---- LIGHT ENGINE: light mode without a page filter ----
+     Pages are written once, dark. In light mode (html.th-inv) this builds one stylesheet that gives every colour the exact
+     value the old invert+hue-rotate flip showed, so the light look stays the same. "Raw" parts keep their true colours with
+     no distortion: images, logos, the theme switch, pills, .th-keep text (reds), and anything a page marks with
+     filter:invert(1) hue-rotate(180deg) under html.th-inv. Until the sheet is ready the old flip is used, so nothing flashes.
+     New apps need nothing extra. */
+  var LMH=[[-.574,1.43,.144],[.426,.43,.144],[.426,1.43,-.856]],LMN={white:[255,255,255],black:[0,0,0]};
+  function lmP(r,g,b){var v=[255-r,255-g,255-b],o=[];for(var i=0;i<3;i++){var x=LMH[i][0]*v[0]+LMH[i][1]*v[1]+LMH[i][2]*v[2];o.push(Math.max(0,Math.min(255,Math.round(x))))}return o}
+  var LMRE=/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*(?:[,\/]\s*([\d.]+%?))?\s*\)|\b(white|black)\b/g;
+  function lmVal(v){return v.replace(LMRE,function(m,h,r,g,b,a,n){var c,al=null;
+    if(h){if(h.length<5)h=h.split('').map(function(x){return x+x}).join('');c=[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];if(h.length===8)al=+(parseInt(h.slice(6,8),16)/255).toFixed(3)}
+    else if(n)c=LMN[n.toLowerCase()];
+    else{c=[+r,+g,+b];if(a!=null)al=/%$/.test(a)?parseFloat(a)/100:+a}
+    var o=lmP(c[0],c[1],c[2]);return al==null?'rgb('+o.join(',')+')':'rgba('+o.join(',')+','+al+')'})}
+  var LMPROP=/color|shadow|^fill$|^stroke$|^background-image$|^--|^mask-image$|^border-image-source$|^(-webkit-)?backdrop-filter$|^filter$/;
+  /* colour effects (saturate, brightness, contrast) inside a glass are run inside a flip pair, so they act exactly as they did on the flipped page */
+  function lmFil(v){return 'invert(1) hue-rotate(180deg) '+v+' invert(1) hue-rotate(180deg)'}
+  var LMPSE=/::?(before|after|placeholder|selection|marker|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)/i;
+  /* the colour part of a shorthand like '1px solid var(--line)' */
+  function lmTok(v){var m=v.match(/var\((?:[^()]|\([^()]*\))*\)|#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(transparent|currentcolor|white|black)\b/i);return m?m[0]:''}
+  function lmShort(p){var m=p.match(/^border-(top|right|bottom|left)-color$/);if(m)return['border-'+m[1],'border-color','border'];if(/^background-/.test(p))return['background'];if(p==='outline-color')return['outline'];if(/^text-decoration-color$/.test(p))return['text-decoration'];if(/^column-rule-color$/.test(p))return['column-rule'];if(/^-webkit-text-stroke-color$/.test(p))return['-webkit-text-stroke'];return[]}
+  var lmEl=null,lmKey='',lmRaw='.th-keep',lmBusy=false;
+  var lmSplit=function(t){return t.split(/,(?![^(]*\))/).map(function(x){return x.trim()}).filter(Boolean)};
+  /* walk rules into a tree: {g:'@media x', k:[...]} groups, {s,d} mapped rules, {p} raw rules */
+  function lmWalk(list,raw){var out=[];for(var i=0;i<list.length;i++){var r=list[i];
+    if(r.cssRules&&!r.selectorText){var cond=r.conditionText||(r.media&&r.media.mediaText);if(cond==null)continue;var k=lmWalk(r.cssRules,raw);if(k.length)out.push({g:(/Supports/.test(r.constructor&&r.constructor.name)?'@supports ':'@media ')+cond,k:k});continue}
+    if(!r.style||!r.selectorText)continue;var st=r.style,f=st.getPropertyValue('filter'),j,p,d='';
+    if(/invert\(1\)/.test(f)&&/hue-rotate\(180deg\)/.test(f)&&/th-inv/.test(r.selectorText)&&!/^(html\.th-inv|:root\.th-inv)$/.test(r.selectorText.trim())){
+      for(j=0;j<st.length;j++){p=st[j];if(LMPROP.test(p))d+=p+':'+st.getPropertyValue(p)+(st.getPropertyPriority(p)?'!important':'')+';'}
+      lmSplit(r.selectorText).forEach(function(x){if(/^(html\.th-inv|:root\.th-inv|html)$/.test(x))return;var m=x.search(LMPSE);if(m<0)raw.push(x);out.push({p:(m<0?x+':not(#lm_z)':x.slice(0,m)+':not(#lm_z)'+x.slice(m))+'{filter:none!important;'+d+'}'})});continue}
+    var sh={};for(j=0;j<st.length;j++){p=st[j];if(!LMPROP.test(p))continue;var v=st.getPropertyValue(p);
+      /* a shorthand written with var() hides its longhands: copy that shorthand as written instead */
+      if(v===''){var cands=lmShort(p);for(var q=0;q<cands.length;q++){var c=cands[q],sv=st.getPropertyValue(c);if(!sv)continue;
+        /* only ever set colours: a copied border/outline shorthand would also reset widths */
+        var ov=c==='border-color'||c==='background'?sv:lmTok(sv);if(ov&&!sh[p]){sh[p]=1;d+=(c==='border-color'||c==='background'?c:p)+':'+lmVal(ov)+(st.getPropertyPriority(c)?'!important':'')+';'}break}continue}
+      if(/image/.test(p))v=v.replace(/\binitial\b/g,'none');if(/filter$/.test(p)){if(!/saturate|brightness|contrast|sepia|grayscale|hue-rotate/.test(v)||/invert\(/.test(v))continue;d+=p+':'+lmFil(v)+(st.getPropertyPriority(p)?'!important':'')+';';continue}d+=p+':'+lmVal(v)+(st.getPropertyPriority(p)?'!important':'')+';'}
+    if(d)out.push({s:r.selectorText,d:d});
+    if(/^(:root|html)(\.[\w-]+|:not\([^)]*\)|\[[^\]]*\])*$/.test(r.selectorText.trim()))for(j=0;j<st.length;j++){p=st[j];if(/^--/.test(p))lmVars[p]=st.getPropertyValue(p)}}return out}
+  var lmVars={};
+  function lmBuild(){var sh=document.styleSheets,tree=[],raw=['.th-keep'];lmVars={};
+    for(var i=0;i<sh.length;i++){var o=sh[i].ownerNode;if(o&&o.id==='th-lm')continue;var rl;try{rl=sh[i].cssRules}catch(e){continue}if(rl)tree=tree.concat(lmWalk(rl,raw))}
+    raw=raw.filter(function(x,i){return raw.indexOf(x)===i});lmRaw=raw.join(',');
+    var ex=':not(:is('+lmRaw+')):not(:is('+lmRaw+') *)';
+    var fix=function(sel){return lmSplit(sel).map(function(x){var m=x.search(LMPSE);return m<0?x+ex:x.slice(0,m)+ex+x.slice(m)}).join(',')};
+    var ser=function(a){return a.map(function(r){return r.g?r.g+'{'+ser(r.k)+'}':r.p?r.p:fix(r.s)+'{'+r.d+'}'}).join('')};
+    /* raw rules go last so their true colours win over the mapped copies */
+    var rawOnly=function(a){return a.map(function(r){return r.g?(function(x){return x?r.g+'{'+x+'}':''})(rawOnly(r.k)):r.p||''}).join('')};
+    var mapOnly=function(a){return a.map(function(r){return r.g?(function(x){return x?r.g+'{'+x+'}':''})(mapOnly(r.k)):r.s?fix(r.s)+'{'+r.d+'}':''}).join('')};
+    /* raw parts read shared colours (var(--x)) in their true, unconverted form */
+    var vs='';for(var k in lmVars)vs+=k+':'+lmVars[k]+';';
+    return mapOnly(tree)+'html.th-inv.th-lm{filter:none!important}'+(vs?':is('+lmRaw+'){'+vs+'}':'')+rawOnly(tree)}
+  /* colours written inside style="" and SVG fill/stroke attributes */
+  function lmInline(on){var all=document.querySelectorAll('[style],svg [fill],svg [stroke],svg [stop-color]');lmBusy=true;
+    for(var i=0;i<all.length;i++){var e=all[i];if(e===lmEl)continue;var rw=on&&e.closest(lmRaw);
+      ['style','fill','stroke','stop-color'].forEach(function(a){if(!e.hasAttribute(a))return;var k='__lm_'+a,cur=e.getAttribute(a);
+        if(e[k]==null||cur!==e[k+'m'])e[k]=cur;var w=on&&!rw?lmVal(e[k]):e[k];if(cur!==w)e.setAttribute(a,w);e[k+'m']=w})}
+    lmBusy=false}
+  function lm(){var on=root.classList.contains('th-inv');if(!document.head)return;
+    if(on){var key=document.styleSheets.length+':'+[].map.call(document.querySelectorAll('style:not(#th-lm)'),function(x){return x.textContent.length}).join('.');
+      if(key!==lmKey){lmKey=key;if(!lmEl){lmEl=document.createElement('style');lmEl.id='th-lm'}lmEl.textContent=lmBuild()}}
+    if(lmEl){if(document.head.lastElementChild!==lmEl)document.head.appendChild(lmEl);lmEl.media=on?'all':'not all'}
+    root.classList.toggle('th-lm',on&&!!lmEl);lmInline(on)}
+  /* read true (dark) colours, e.g. to find reds, with the light sheet switched off for a moment */
+  /* colour fades are paused so the switch is instant and readings are not caught mid-fade */
+  function lmNT(fn){var had=root.classList.contains('th-nt');root.classList.add('th-nt');try{fn()}finally{if(!had){getComputedStyle(root).color;void document.body&&document.body.offsetHeight;root.classList.remove('th-nt')}}}
+  function lmOff(fn){lmNT(function(){var was=lmEl&&lmEl.media;if(lmEl)lmEl.media='not all';var c=root.classList.contains('th-lm');root.classList.remove('th-lm');
+    lmInline(false);getComputedStyle(root).color;try{fn()}finally{if(lmEl)lmEl.media=was;if(c){root.classList.add('th-lm');lmInline(true)}}})}
   var btns=[];
   function apply(m){
     if(root.hasAttribute('data-native-light')){root.classList.remove('th-inv');root.classList.toggle('th-lightbase',m==='light');root.setAttribute('data-theme',m);btns.forEach(function(b){b.setAttribute('aria-checked',m==='light')});return}
     var base=root.getAttribute('data-base')||'dark';root.classList.toggle('th-inv',m!==base);root.classList.toggle('th-lightbase',base==='light');
     root.setAttribute('data-theme',m);
-    if(root.classList.contains('th-inv'))keep();
+    lmNT(function(){if(root.classList.contains('th-inv'))lmOff(keep);lm()});
     btns.forEach(function(b){b.setAttribute('aria-checked',m==='light');b.setAttribute('aria-label','Theme: '+(m==='light'?'Light':'Dark')+'. Click to switch')});
   }
   function make(){
@@ -159,7 +230,7 @@
       var k=[],on=0;for(var c=e.firstElementChild;c;c=c.nextElementSibling)if(opt(c)){k.push(c);if(isOn(c))on++}
       if(k.length<2||on!==1)continue;
       var txt=true;for(var j=0;j<k.length;j++)if(!k[j].textContent.trim()){txt=false;break}if(!txt)continue;
-      e.classList.add('lg-grp');fixText(e,k);var t=document.createElement('span');t.className='lg-th lg-now';t.setAttribute('aria-hidden','true');e.appendChild(t);groups.push(e);if(ro)ro.observe(e)}
+      e.classList.add('lg-grp');if(root.classList.contains('th-lm'))lmOff(function(){fixText(e,k)});else fixText(e,k);var t=document.createElement('span');t.className='lg-th lg-now';t.setAttribute('aria-hidden','true');e.appendChild(t);groups.push(e);if(ro)ro.observe(e)}
   }
   function place(){
     for(var i=0;i<groups.length;i++){var g=groups[i],t=g.querySelector(':scope>.lg-th'),cur=null;if(!g.isConnected)continue;if(!t){t=document.createElement('span');t.className='lg-th lg-now';t.setAttribute('aria-hidden','true');g.appendChild(t)}
@@ -225,7 +296,10 @@
       fit();addEventListener('resize',fit);addEventListener('load',fit)}
     else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
     apply(get());tint();glass();cap();tw();addEventListener('load',glass);addEventListener('resize',glass);
-    try{new MutationObserver(function(ms){var el=false,pill=false;for(var i=0;i<ms.length&&!el;i++){var mm=ms[i],n=mm.addedNodes,r=mm.removedNodes,j;for(j=0;j<n.length;j++)if(n[j].nodeType===1){el=true;break}if(!el)for(j=0;j<r.length;j++)if(r[j].nodeType===1){el=true;break}if(!el&&!pill){var tg=mm.target.nodeType===1?mm.target:mm.target.parentElement;if(tg&&tg.closest&&tg.closest('.lg-grp,button,[role=tab],[role=radio],a[href]'))pill=true}}if(el){tint();glass();cap();tw();if(root.classList.contains('th-inv'))keep();return}for(var x=0;x<ms.length;x++){var tg=ms[x].target.nodeType===1?ms[x].target:ms[x].target.parentElement;if(tg&&tg.closest)txq.push(tg)}if(!txBusy&&txq.length){txBusy=true;requestAnimationFrame(function(){txBusy=false;var q=txq;txq=[];var inv=root.classList.contains('th-inv'),seen=[];for(var x=0;x<q.length;x++){var tg=q[x];if(seen.indexOf(tg)>=0||!tg.isConnected)continue;seen.push(tg);for(var an=tg;an&&an!==document.body;an=an.parentElement)tintOne(an);if(inv){keepOne(tg);var ds=tg.getElementsByTagName('*');for(var y=0;y<ds.length;y++)keepOne(ds[y])}}})}if(pill)glass()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+    try{new MutationObserver(function(ms){var el=false,pill=false;for(var i=0;i<ms.length&&!el;i++){var mm=ms[i],n=mm.addedNodes,r=mm.removedNodes,j;for(j=0;j<n.length;j++)if(n[j].nodeType===1){el=true;break}if(!el)for(j=0;j<r.length;j++)if(r[j].nodeType===1){el=true;break}if(!el&&!pill){var tg=mm.target.nodeType===1?mm.target:mm.target.parentElement;if(tg&&tg.closest&&tg.closest('.lg-grp,button,[role=tab],[role=radio],a[href]'))pill=true}}if(el){tint();glass();cap();tw();if(root.classList.contains('th-inv')){lmOff(keep);lm()}return}for(var x=0;x<ms.length;x++){var tg=ms[x].target.nodeType===1?ms[x].target:ms[x].target.parentElement;if(tg&&tg.closest)txq.push(tg)}if(!txBusy&&txq.length){txBusy=true;requestAnimationFrame(function(){txBusy=false;var q=txq;txq=[];var inv=root.classList.contains('th-inv'),seen=[];for(var x=0;x<q.length;x++){var tg=q[x];if(seen.indexOf(tg)>=0||!tg.isConnected)continue;seen.push(tg);for(var an=tg;an&&an!==document.body;an=an.parentElement)tintOne(an);if(inv&&!root.classList.contains('th-lm')){keepOne(tg);var ds=tg.getElementsByTagName('*');for(var y=0;y<ds.length;y++)keepOne(ds[y])}}})}if(pill)glass()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+    /* colours an app writes while running (style="", SVG fill/stroke) get their light value too */
+    try{var lmQ=[],lmQB=false;new MutationObserver(function(ms){if(lmBusy||!root.classList.contains('th-lm'))return;for(var i=0;i<ms.length;i++)lmQ.push(ms[i].target);if(lmQB)return;lmQB=true;requestAnimationFrame(function(){lmQB=false;var q=lmQ;lmQ=[];lmBusy=true;q.forEach(function(e){if(!e.isConnected)return;var rw=e.closest(lmRaw);['style','fill','stroke','stop-color'].forEach(function(a){if(!e.hasAttribute(a))return;var k='__lm_'+a,cur=e.getAttribute(a);if(cur===e[k+'m'])return;e[k]=cur;var w=rw?cur:lmVal(cur);if(w!==cur)e.setAttribute(a,w);e[k+'m']=w})});lmBusy=false})}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','fill','stroke','stop-color']})}catch(e){}
+    addEventListener('load',function(){if(root.classList.contains('th-inv'))lm()});
     try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var mm=ms[i],t=mm.target;if(mm.attributeName!=='class'){glass();return}if(t.classList.contains('lg-th')||t.classList.contains('lg-grp'))continue;if(opt(t)){var o=mm.oldValue||'',ow=/(^|\s)(on|active|sel|selected)(\s|$)/.test(o),nw=/(^|\s)(on|active|sel|selected)(\s|$)/.test(t.className);if(ow!==nw){glass();return}}}}).observe(document.body,{attributes:true,subtree:true,attributeOldValue:true,attributeFilter:['aria-pressed','aria-selected','aria-checked','class']})}catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
