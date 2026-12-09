@@ -22,7 +22,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0220;--card:rgba(40,16,90,.38);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--mono:"Ubuntu Mono","Noto Sans Devanagari",monospace;--acc:#f2cf7a;--acc2:#c9a24a;--sil:#dfe3f0;--bad:#ff8f9e;--r:20px;--hf:Ubuntu,"Noto Sans Devanagari",system-ui,sans-serif}
+:root{--bg:#0d0220;--card:rgba(40,16,90,.38);--line:rgba(220,203,255,.14);--muted:#b9a8dd;--mono:"Ubuntu Mono","Noto Sans Devanagari",monospace;--acc:#f2cf7a;--acc2:#c9a24a;--sil:#dfe3f0;--bad:#fc0303;--r:20px;--hf:Ubuntu,"Noto Sans Devanagari",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:Ubuntu,"Noto Sans Devanagari",system-ui,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(circle at 75% 25%,#2a0d63 0,#160538 45%,#0b011b 90%) fixed,#0b011b}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,240,210,.5) 1px,transparent 1.5px),radial-gradient(rgba(230,215,255,.35) 1px,transparent 1.5px);background-size:97px 89px,46px 46px;background-position:13px 7px,0 0;opacity:.2;pointer-events:none}
@@ -49,7 +49,7 @@ h1 span,.gold{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-b
 .rbar{display:flex;align-items:center;gap:12px}
 @media(max-width:560px){.bar{flex-wrap:wrap}.rbar{width:100%;justify-content:space-between;order:-1}.lang button{padding:6px 9px}}
 html[lang=hi] h4{letter-spacing:0;font-size:13.5px}
-.scaleh{display:block;color:var(--muted);font-size:12.5px;margin:14px 0 6px}.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg i.g{background:linear-gradient(var(--acc),var(--acc2))}.lg i.n{background:rgba(255,255,255,.18)}.lg i.s{background:rgba(255,143,158,.55)}.scaleh+.grades{margin-top:0}
+.scaleh{display:block;color:var(--muted);font-size:12.5px;margin:14px 0 6px}.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg i.g{background:linear-gradient(var(--acc),var(--acc2))}.lg i.n{background:rgba(255,255,255,.18)}.lg i.s{background:rgba(252,3,3,.55)}.scaleh+.grades{margin-top:0}
 .start{text-align:center}.start .lede{margin-left:auto;margin-right:auto}.start .trust,.start .saved{justify-content:center}
 .form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .form input[type=text],.form input[type=date],.form input[type=time],.form input[type=number]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15.5px Ubuntu;background:rgba(0,0,0,.18);color:#fff;outline:none;color-scheme:dark}
@@ -97,7 +97,7 @@ html[lang=hi] h4{letter-spacing:0;font-size:13.5px}
 .pcard{margin-top:16px}
 .tl{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:90px;margin:8px 0 4px}
 .tl i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(0deg,var(--acc2),var(--acc));opacity:.9;position:relative}
-.tl i.lo{background:rgba(255,255,255,.18)}.tl i.bad{background:rgba(255,143,158,.55)}
+.tl i.lo{background:rgba(255,255,255,.18)}.tl i.bad{background:rgba(252,3,3,.55)}
 .tlx{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
 .win{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.win div{border:1px solid var(--line);border-radius:16px;padding:12px}.win small{color:var(--muted);font-size:12px;display:block;margin-bottom:4px}.win b{font-weight:500;font-size:14.5px;line-height:1.5}
 .why{margin:14px 0 0;padding-left:18px}.why li{font-size:14px;line-height:1.55;margin:6px 0;color:#eee4ff}
