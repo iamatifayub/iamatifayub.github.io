@@ -39,3 +39,9 @@
 - Never let code react to class changes it makes itself (that creates a loop that runs every frame)
 - Cache anything that does not change between animation frames (gradients, sizes)
 - Before and after any clean-up: compare element positions and screenshots of every live page, light and dark, phone and desktop. Nothing may move
+
+# Default For Every Change (Atif's Standing Rule)
+- Every change is done and checked in all 4 versions without being asked: light mode and dark mode, each on phone and on laptop
+- Every change keeps the whole design consistent: font colours, line spacing, vertical gaps, horizontal indentation, alignment, box sizes, pill sizes
+- Text colours by role on every live page: headings white (dark) / black (light); paragraphs and intro lines 85% white (dark) / #332950 (light). Brand colours (red #FC0303, Tara gold, Compoundly green) stay as they are
+- Before saying done: compare before/after screenshots and element positions on every affected page in all 4 versions
