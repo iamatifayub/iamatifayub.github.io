@@ -27,6 +27,7 @@
 - Pill size everywhere, both modes: 28px tall, the word plus at most 10px on each side, centred exactly on the text, never past the group edge. Two-line options get a taller pill
 - Pill look, both modes: Pearl drop white glass (crisp white rim, thin inner edge, top-left shine, bottom glow) with near-black text
 - Light mode is the default when anyone opens the site; dark lasts only while that tab stays open
+- Homepage project category tags (Astrology, Money, Love...): light green dewdrop glass with black text, same in both modes. Live Now / Coming Soon stay as they are
 - Homepage top menu uses the same slim pill (28px) drawn inside its link, so menu spacing never moves
 - Dark mode text: white for main text, 85% white for small helper text, headings bold. Brand colours stay (Red Flag red, Tara gold, Compoundly green)
 - Light mode is the dark page inverted; any dark-mode-only rule must be written as html:not(.th-inv):not([data-theme=light])
