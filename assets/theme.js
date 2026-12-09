@@ -268,7 +268,7 @@
   var twBusy=false,NATIVE=root.hasAttribute('data-native-light');
   /* one text colour per role on every live page, both modes: headings bright (white / black), paragraphs and intro lines soft
      (85% white / #332950). Coloured text (brand reds, gold, green, links) is left alone. Colours are read in their dark form */
-  function tw(){if(!LIVE||twBusy)return;twBusy=true;requestAnimationFrame(function(){twBusy=false;
+  function tw(){if(!LIVE||twBusy||root.hasAttribute('data-own-text'))return;twBusy=true;requestAnimationFrame(function(){twBusy=false;
     darkView(twScan)})}
   function twScan(){
     var lb=root.classList.contains('th-lightbase')&&root.getAttribute('data-theme')==='light';
