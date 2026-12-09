@@ -41,7 +41,7 @@ button{font-family:var(--f)}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
 main h2,main h2.th-cap{font-weight:700!important}
 .mono{font-family:var(--mono)}
-.kick{font:500 12.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red2);margin:0 0 10px}
+.kick{font:500 12.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red2);margin:0 0 10px}@media (max-width:520px){.kick{letter-spacing:.06em}}
 .sub{color:var(--muted);margin:10px 0 0;max-width:68ch}
 .note{color:var(--muted);font-size:13.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -67,11 +67,10 @@ main,header,footer{position:relative;z-index:1}
 h1{font-size:clamp(40px,6.4vw,70px);font-weight:700;letter-spacing:-.035em;line-height:1}
 h1 span{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:17px;color:#e7defa;margin:18px 0 10px;max-width:54ch}
-.proof{display:grid;gap:10px;margin:26px 0 0;max-width:520px}
-.proof div{display:flex;gap:14px;align-items:center;padding:11px 14px;border-radius:20px;background:rgba(26,8,56,.88);border:1px solid var(--line);font-size:14px}
-.proof b{font-weight:500;display:block;font-size:15px}
-.proof small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.proof .ic{width:36px;height:36px;margin-top:0;border-radius:9px;display:grid;place-items:center;flex:none;font-size:15px}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.proof>span{display:inline-flex;gap:8px;align-items:center;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(26,8,56,.88);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}
+.proof .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px}
+@media (max-width:520px){.proof{flex-wrap:nowrap;gap:6px}.proof>span{flex:1 1 auto;justify-content:center;gap:5px;padding:4px 9px 4px 4px;font-size:12.5px}.proof .ic{width:21px;height:21px;font-size:11px}}@media (max-width:370px){.proof{flex-wrap:wrap}}
 .ic.r{background:rgba(252,3,3,.18)}.ic.g{background:rgba(61,220,151,.16)}
 .proof .pv{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.1)}.proof .pv .ic{background:rgba(61,220,151,.2)}
 .proof .pg{border-color:rgba(255,194,75,.45);background:rgba(255,194,75,.09)}.proof .pg .ic{background:rgba(255,194,75,.2)}
@@ -209,7 +208,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{c
 footer{padding:calc(var(--gap)/2) 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 :focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 .card>:last-child{margin-bottom:0}.card>:first-child{margin-top:0}
-.card,.proof div{text-box:trim-both cap alphabetic}
+.card{text-box:trim-both cap alphabetic}
 
 @media (max-width:760px){.tc{padding:16px 12px}.col{padding:12px 10px}.th{padding:8px 10px}.persona{padding:16px 12px}.pp{padding:18px 14px}.serious{padding:16px 14px}}
 
@@ -219,7 +218,7 @@ html[data-theme=light] body{color:#1d1240;background:radial-gradient(circle at 7
 html[data-theme=light] .top{background:rgba(251,246,255,.82)}
 html[data-theme=light] .logo,html[data-theme=light] .top nav a:hover,html[data-theme=light] .back:hover,html[data-theme=light] .tabs button[aria-selected=true],html[data-theme=light] .chip,html[data-theme=light] .bub mark{color:#1d1240}
 html[data-theme=light] .lede,html[data-theme=light] .tl .pl,html[data-theme=light] .logic ul,html[data-theme=light] .two ol,html[data-theme=light] .tc .hw b,html[data-theme=light] .why,html[data-theme=light] .pt .d{color:#3b2f5c}
-html[data-theme=light] .proof div{background:rgba(255,255,255,.85)}
+html[data-theme=light] .proof>span{background:rgba(255,255,255,.85)}
 html[data-theme=light] .jump a{background:rgba(255,255,255,.92)}
 html[data-theme=light] input[type=text],html[data-theme=light] textarea{background:#fff;color:#1d1240}
 html[data-theme=light] .btn{color:#1d1240}
@@ -256,12 +255,10 @@ html.th-app.th-lightbase[data-theme=light] input[type=checkbox]:checked{backgrou
   <div>
     <p class="kick">For WhatsApp, Bumble, Hinge, Shaadi.com and more</p>
     <h1><span>Red Flag</span><br>Detector</h1>
-    <p class="lede">Drop in a chat and I'll read it like your most honest friend would, and give you the most scientific read I can of the person you're talking to</p>
+    <p class="lede">Drop in a chat and I'll give you the most scientific read about the equation between you two</p>
     <p class="note">Free and private. Your chat is read on this phone or laptop and never leaves it</p>
-    <div class="proof" aria-label="Examples of what you'll see">
-      <div class="pv"><span class="ic">✨</span><span><b>Vibe Check</b><small>What aura are they giving off? Warm, chill, clingy or ice cold</small></span></div>
-      <div class="pg"><span class="ic">🔥</span><span><b>Gaslight Meter</b><small>Does someone make you doubt your own feelings or memory?</small></span></div>
-      <div class="pl2"><span class="ic">🔗</span><span><b>Leash Check</b><small>Is someone trying to control who you meet and where you go?</small></span></div>
+    <div class="proof" aria-label="What I check">
+      <span class="pv"><span class="ic">✨</span>Vibe Check</span><span class="pg"><span class="ic">🔥</span>Gaslight Meter</span><span class="pl2"><span class="ic">🔗</span>Leash Check</span>
     </div>
   </div>
   <div class="box card" id="input">
