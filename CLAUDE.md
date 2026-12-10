@@ -23,3 +23,13 @@
 16. Red Flag Detector and the apps list were designed light-first (data-native-light); their light look of the shared parts (option groups, tint, text, ticks) is written in their own styles. The homepage writes its own text colours (data-own-text), so the text-role code skips it
 17. Speed: full page scans only when new elements appear; code never reacts to class changes it makes itself; cache anything that does not change between animation frames
 18. After changing a shared file, bump its ?v= number in every page (this repo and the private site-src)
+
+## Hygiene Checks
+When I say "hygiene checks", run all of these on the app (or page) I name, in light and dark mode, on small phones (320, 360), iPhone (390), big phones (430) and laptop (1366, 1440). Check every screen: start, results, every tab and sub-tab, every detail page, with AI on and off. Fix everything found, then report
+19. Vertical spacing: the gap between any two neighbouring elements is even and consistent; nothing touches; the same kind of gap is the same size everywhere
+20. Box spacing: in every box (and box inside a box), the space above the first content equals the space below the last content, and left equals right. Content never touches a box edge
+21. Alignment and indentation: elements stacked in the same column share the same left edge; logos, icons and text sit centred on the same line; no unnecessary centre alignment (centre only short headings, numbers and buttons, never paragraphs or lists)
+22. Fitting: titles fit in 1 to 2 lines, labels, pills and buttons in 1 line; no text breaks into 3 or 4 rows when it could fit; nothing overflows, gets cut off or scrolls sideways; nothing breaks on any phone size or laptop
+23. Fonts: Ubuntu and Ubuntu Mono only, used as intended; app names are bold; same role, same size and weight everywhere
+24. Colours: same role, same colour in both modes; red is #FC0303; text readable on its background in light and dark
+25. Consistency: same kind of card, chip, bubble or tile looks the same everywhere (for example both sides of a chat are in bubbles)
