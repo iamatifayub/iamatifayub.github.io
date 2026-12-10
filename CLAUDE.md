@@ -7,6 +7,10 @@
 4. Explain in plain, simple language. Challenge my plans, don't change your answer just because I push back, and give a clear verdict
 5. Every change is done and checked in all 4 versions: light and dark, each on phone (iPhone 13 and a small phone) and laptop. Before saying done, compare before and after screenshots and element positions. Nothing may move or change colour unless I asked for it
 
+## How I Want You To Think
+26. My examples are only examples, never a spec. Work as a design consultant, content consultant and website designer at once: research properly (any kind of product, not just similar apps), make your own calls, and do not agree with me just to please me
+27. Redesign means rethinking what each screen should contain and why, not just colours or headlines. Each app is designed on its own, never as a copy of another app's layout
+
 ## How It Looks
 6. Fonts: Ubuntu and Ubuntu Mono. Noto Sans Devanagari only as a Hindi fallback. Folio Forge outputs use the fonts the user picks
 7. Words: first person, no full stop at the end of one-liners, no "·" separators, correct English. Capitalise Every Word in headings, buttons, labels, tags and type names
