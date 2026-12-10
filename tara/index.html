@@ -197,11 +197,17 @@ html[data-theme=light]{--page:#f5f5fa;--glow1:#ecebf4;--glow2:#f6ecd2;--bg:#f5f5
 .pickl h2{font-size:18px!important;margin-bottom:14px!important}
 
 .pickl .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important;flex-direction:row!important}.pickl .opts button{width:auto!important}
+
+/* Tara: night-sky hero card with stars and gold */
+.thero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 40% 75%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 45%,#fff 50%,transparent 51%),radial-gradient(70% 60% at 100% 0%,rgba(201,154,46,.35),transparent 65%),linear-gradient(150deg,#1e1b6b 0%,#0b0a2c 100%);box-shadow:0 24px 50px -30px rgba(11,10,44,.9)}
+#thero-st{display:none}
+#thero h1{color:#fbf3df!important}#thero .hl,#thero .kick{color:#e8c46a!important}#thero .lede{color:rgba(251,243,223,.82)!important}#thero .fx li,#thero .fx li span{color:#fbf3df!important}.thero .hl,.thero .kick{color:#e8c46a!important}.thero .lede{color:rgba(251,243,223,.82)!important}
+.thero .fx li{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fbf3df!important}.thero .fx li span{color:#fbf3df!important}.thero .fx svg{stroke:#e8c46a}
 </style>
 </head><body>
 <div class="wrap">
  <div class="bar"><a href="../#projects" id="back">← All My Projects</a><div class="rbar"><div class="lang" id="lang" hidden></div></div></div><div class="trow"><a class="logo tbrand" href="#/"><i>✦</i>Tara <small>Astro Guide</small></a></div>
- <div class="thero ghero"><span class="kick">Vedic Astrology</span><h1>Tara <span class="hl">Astro Guide</span></h1><p class="lede">Your birth chart from real planet maths, with answers for your next 2 years</p><ul class="fx"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .8-5.3 4.7L18.2 22 12 18.3 5.8 22l1.5-7.5L2 9.8 9 9z"/></svg>Real Maths</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>10+ Topics</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 Years</li></ul></div><div id="app"></div>
+ <div class="thero ghero" id="thero"><span class="kick">Vedic Astrology</span><h1>Tara <span class="hl">Astro Guide</span></h1><p class="lede">Your birth chart from real planet maths, with answers for your next 2 years</p><ul class="fx"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .8-5.3 4.7L18.2 22 12 18.3 5.8 22l1.5-7.5L2 9.8 9 9z"/></svg>Real Maths</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>10+ Topics</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 Years</li></ul></div><div id="app"></div>
  <p class="foot" id="foot"></p><p class="foot" style="margin-top:-14px;opacity:.7">City data from GeoNames and SimpleMaps, CC BY 4.0</p>
 </div>
 <script src="astronomy.browser.min.js"></script><script src="engine.js?v=1796641913"></script><script src="bank.js?v=1796641913"></script><script src="bank_hl.js?v=1796641913"></script><script src="bank_hi.js?v=1796641913"></script><script src="i18n.js?v=1796817671"></script><script src="questions.js?v=1796817671"></script><script src="today.js?v=1796641913"></script>
