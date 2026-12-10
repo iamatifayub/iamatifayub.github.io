@@ -168,14 +168,34 @@ html h1,html h1.th-cap{font-weight:700!important} /* the app name stays bold */
 :root{--page:#042f29;--glow1:#0c7e6e;--glow2:#095d52;--bg:#042f29;--ink:#f4fbfa;--soft:#c2f9f2;--hero:#e9f7f5;--bright:#ffffff;--acc:#8bf4e6;--deep:#0c7e6e;--on-deep:#ffffff;--mid:#4eeed9;--gold:#4fbeed;--panel:rgba(255,255,255,.06);--well:rgba(255,255,255,.04);--gb:rgba(255,255,255,.12);--shadow:0 18px 40px -28px rgba(12,126,110,0.55);--line:#0c7e6e}
 html[data-theme=light]{--page:#f4fbfa;--glow1:#e9f7f5;--glow2:#f4f9fb;--bg:#f4fbfa;--ink:#042f29;--soft:#095d52;--hero:#042f29;--bright:#000000;--acc:#0c7e6e;--deep:#0c7e6e;--on-deep:#ffffff;--mid:#4eeed9;--gold:#1387b9;--panel:rgba(255,255,255,.62);--well:rgba(255,255,255,.5);--gb:rgba(255,255,255,.92);--shadow:0 18px 40px -28px rgba(12,126,110,0.55);--line:#c2f9f2}
 .tile{display:flex!important;align-items:center;gap:14px;text-align:left}.tile .ic{font-size:0!important;background:var(--deep)!important}
+
+/* Bima Decoder: teal hero with a policy card, two big choices, step pills */
+.bhero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;background:radial-gradient(80% 70% at 100% 0%,#14b8a6 0%,transparent 60%),linear-gradient(150deg,#0b4f4a 0%,#062a27 100%);box-shadow:0 24px 50px -30px rgba(6,42,39,.9)}
+#bhero h1{color:#effaf6!important;margin:0 0 8px}#bhero .hl,#bhero .kick{color:#7ef0d9!important}#bhero .lede{color:rgba(239,250,246,.85)!important;max-width:24ch}
+#bhero .fx li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#effaf6!important}#bhero .fx li span{color:#effaf6!important}#bhero .fx svg{stroke:#7ef0d9}
+.bcard{position:absolute;right:-22px;bottom:-14px;width:140px;height:88px;border-radius:16px;padding:12px 14px;transform:rotate(8deg);background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;flex-direction:column;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bcard .bc1{font:700 10px "Ubuntu Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.bcard .bc2{font-size:10px;opacity:.75;margin-top:auto}.bcard b{font-size:17px}.bcard .bc3{position:absolute;right:12px;top:12px;display:flex}.bcard .bc3 i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);margin-left:-5px}
+@media (max-width:380px){.bcard{width:118px;height:76px;right:-36px}}
+#doors h2{margin-top:4px}
+.tiles{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important}
+.tile{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:14px!important;padding:18px!important;min-height:150px;position:relative;text-align:left}
+.tile strong{font-size:17px;color:var(--ink)!important;line-height:1.2}.tile small{display:block;margin-top:6px;color:var(--soft)}
+
+.tile:hover{border-color:var(--deep)!important}
+html[data-theme] .tile{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2378a69c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat right 14px top 16px,var(--panel)!important}.tile::before,.tile::after{display:none!important}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+.steps{display:flex!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;padding:0!important;list-style:none}.steps::-webkit-scrollbar{display:none}
+.steps li{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--soft)}
+.steps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:12px}
+.steps li.on{color:var(--ink);border-color:var(--deep)}.steps li.on b{background:var(--deep);color:var(--on-deep)}
 </style>
 </head>
 <body>
 <header class="band top"><div class="wrap">
   <div class="bar"><a href="../#projects">← All My Projects</a><a href="../#contact">Contact</a></div>
   
-  <span class="kick">Health Insurance, Decoded</span><h1>Bima <span class="hl">Decoder</span></h1>
-  <p class="lede">What your health policy really pays, in plain words</p><ul class="fx"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No AI</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>No Commission</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Plain Truth</li></ul>
+  <div class="bhero" id="bhero"><div class="bcard" aria-hidden="true"><span class="bc1">Health Policy</span><span class="bc2">Covered</span><b>₹5,00,000</b><span class="bc3"><i></i><i></i><i></i></span></div><span class="kick">Health Insurance, Decoded</span><h1>Bima <span class="hl">Decoder</span></h1>
+  <p class="lede">What your health policy really pays, in plain words</p><ul class="fx"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No AI</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>No Commission</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Plain Truth</li></ul></div>
 </div></header>
 
 
