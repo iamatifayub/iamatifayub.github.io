@@ -1,0 +1,22 @@
+/* Shared Gen Z glass look for the redesigned live apps. Colours come from each page's own palette (its --page, --ink, --deep ... list) */
+body{background:radial-gradient(60% 45% at 0% 0%,var(--glow1),transparent 70%) fixed,radial-gradient(50% 40% at 100% 25%,var(--glow2),transparent 70%) fixed,var(--page)!important;color:var(--ink)}
+header.top h1,.ghero h1{font-weight:800!important;letter-spacing:-.035em;color:var(--ink)}
+.hl{color:var(--deep)}
+.kick{display:block;font:600 12px "Ubuntu Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);margin:0 0 10px}
+.lede{color:var(--soft)!important;font-weight:400!important}
+.fx{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0 0;padding:0;list-style:none}
+.fx li{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--gb);font-weight:600;font-size:12.5px;color:var(--ink);white-space:nowrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fxin .5s ease both}
+.fx li:nth-child(2){animation-delay:.08s}.fx li:nth-child(3){animation-delay:.16s}
+.fx svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fx li{animation:none}}
+.card,.tile,.disc{background:var(--panel)!important;border:1px solid var(--gb)!important;border-radius:24px!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+h2{color:var(--ink)!important}
+.btn.main,button.main{background:var(--deep)!important;color:var(--on-deep)!important;border-color:transparent!important}
+.drop{min-height:0!important;padding:18px!important;border-radius:18px!important;border:1.5px dashed var(--deep)!important;background:var(--well)!important}
+.ico{width:38px;height:38px;border-radius:12px;display:inline-grid;place-items:center;flex:none;background:var(--deep);box-shadow:0 6px 14px -6px var(--deep)}
+.ico svg{width:19px;height:19px;fill:none;stroke:var(--on-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gnote{font-size:13px;line-height:1.5;color:var(--soft);margin:0}
+.mini3{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.mini3 li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:99px;background:var(--panel);border:1px solid var(--gb);font-weight:600;font-size:14px}
+.mini3 b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--on-deep);font-size:12px}
