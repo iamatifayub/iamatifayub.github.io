@@ -188,6 +188,9 @@ html[data-theme] .tile{background:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .steps li{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--soft)}
 .steps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:12px}
 .steps li.on{color:var(--ink);border-color:var(--deep)}.steps li.on b{background:var(--deep);color:var(--on-deep)}
+
+/* light mode: a tinted page in this app's colour, tinted glass cards, dark hero kept for contrast */
+html[data-theme=light]{--page:#d3f3e9;--glow1:#b6ead9;--glow2:#dff3fb;--panel:color-mix(in srgb,var(--deep) 6%,rgba(255,255,255,.72));--well:color-mix(in srgb,var(--deep) 5%,rgba(255,255,255,.6));--gb:color-mix(in srgb,var(--deep) 18%,rgba(255,255,255,.9))}
 </style>
 </head>
 <body>

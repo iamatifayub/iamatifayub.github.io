@@ -78,6 +78,9 @@ main{display:flex;flex-direction:column}main>section:has(.bots){order:-1}
 .bots .btn.main i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:700;background:var(--deep);color:var(--on-deep)}
 
 #fhero .fmood span{color:rgba(255,247,236,.8)!important}#fhero .fmood span.on{color:#9a3412!important}.bots .btn.main{font-size:14px!important;line-height:1.25}
+
+/* light mode: a tinted page in this app's colour, tinted glass cards, dark hero kept for contrast */
+html[data-theme=light]{--page:#ffe1c7;--glow1:#ffd0a8;--glow2:#ffe9d1;--panel:color-mix(in srgb,var(--deep) 6%,rgba(255,255,255,.72));--well:color-mix(in srgb,var(--deep) 5%,rgba(255,255,255,.6));--gb:color-mix(in srgb,var(--deep) 18%,rgba(255,255,255,.9))}
 </style>
 </head>
 <body>
