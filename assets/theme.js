@@ -217,9 +217,13 @@
         else if(bar.children.length===1){bar.style.justifyContent='space-between';bar.appendChild(slot)}
         else bar.appendChild(slot)}}
     if(slot){slot.appendChild(make());
-      /* if the header is too tight on a phone, the switch drops to its own line instead of pushing past the screen edge */
+      /* if the header is too tight (small phone or large text setting), it shrinks step by step and keeps one line:
+         1 hide extra links and turn "All My Projects" into an arrow, 2 let the title shorten, 3 only then wrap */
+      if(!document.getElementById('ts-fit-css')){var st=document.createElement('style');st.id='ts-fit-css';st.textContent='.ts-slot,.ts-right{flex:none!important}.ts-t1>nav,.ts-t1 .ts-right>nav,.ts-t1>a[href^="#"]:not(:first-child):not([class*=logo]):not([class*=brand]),.ts-t1 .ts-right>a[href^="#"]{display:none!important}.ts-t1{gap:8px!important}.ts-t1 a[href*="#projects"],.ts-t1 a[href="../"]{font-size:0!important;flex:none!important;padding:6px!important}.ts-t1 a[href*="#projects"]::before,.ts-t1 a[href="../"]::before{content:"\\2190";font-size:20px;line-height:1}.ts-t2>:not(.ts-slot):not(.ts-right):not(a[href*="#projects"]):not(a[href="../"]){min-width:0!important;overflow:hidden!important;text-overflow:ellipsis;white-space:nowrap!important;flex-shrink:1!important}';document.head.appendChild(st)}
       var fit=function(){if(innerWidth<200||innerHeight<100)return;var bar2=slot.closest('.ts-right')?slot.closest('.ts-right').parentElement:slot.parentElement;if(!bar2)return;
-        if(slot.getBoundingClientRect().right>document.documentElement.clientWidth-2||bar2.scrollWidth>bar2.clientWidth+1){bar2.style.flexWrap='wrap';bar2.style.rowGap='8px'}};
+        var tight=function(){if(slot.getBoundingClientRect().right>document.documentElement.clientWidth-2||bar2.scrollWidth>bar2.clientWidth+1)return true;var ys=[].filter.call(bar2.children,function(c){return c.offsetParent&&c.getBoundingClientRect().height}).map(function(c){var r=c.getBoundingClientRect();return (r.top+r.bottom)/2});return ys.length>1&&Math.max.apply(0,ys)-Math.min.apply(0,ys)>14};
+        bar2.classList.remove('ts-t1','ts-t2');bar2.style.flexWrap='';bar2.style.rowGap='';
+        if(!tight())return;bar2.classList.add('ts-t1');if(!tight())return;bar2.classList.add('ts-t2');if(!tight())return;bar2.style.flexWrap='wrap';bar2.style.rowGap='8px'};
       fit();addEventListener('resize',fit);addEventListener('load',fit)}
     else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
     apply(get());tint();glass();cap();tw();tilt();addEventListener('load',glass);addEventListener('resize',glass);

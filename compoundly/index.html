@@ -59,7 +59,8 @@ h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-backgro
 .pos{color:var(--acc)}.neg{color:var(--bad)}.na{color:var(--muted);opacity:.75;font-weight:400}
 .num{font-variant-numeric:tabular-nums}
 .la{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.fa{padding:16px 18px;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s,transform .2s}
+@media (max-width:330px){.fa{grid-template-columns:46px minmax(0,1fr)!important;padding:14px 12px!important;gap:10px!important}}
+.fa{padding:16px 18px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;transition:border-color .2s,transform .2s}
 .fa:hover{border-color:var(--c8);transform:translateY(-2px)}
 .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--s)*10%),var(--c9) 0)}
 .ring b{width:50px;height:50px;border-radius:50%;background:var(--c7);display:grid;place-items:center;font-size:18px}
@@ -137,7 +138,7 @@ h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-backgro
  .card{background:var(--c1);border-color:var(--c19);backdrop-filter:none}.crow .k,.na,.sub,.lede{color:var(--c20)}.grp{color:var(--c21)}
  .pos{color:var(--c21)}.neg{color:#fc0303}.win{background:var(--c22)}
 }
-</style><script src="../assets/theme.js?v=1796891832"></script>
+</style><script src="../assets/theme.js?v=1796927463"></script>
 </head><body>
 <div class="wrap">
  <div class="bar"><a href="../#projects">← All My Projects</a><a class="logo" href="#/"><i>₹</i>Compoundly</a></div>
