@@ -21,7 +21,7 @@ header.top{background:none;color:var(--bright);padding-bottom:calc(var(--gap)/2)
 h1{font-weight:900;font-size:clamp(36px,5.6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
 .lede{font-size:clamp(17px,2vw,20px);font-weight:300;color:var(--hero);max-width:60ch;margin:0}
 h2{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:0 0 8px;color:var(--acc);text-wrap:balance}
-h3{margin:0 0 8px;font-size:18px}
+h3{margin:0 0 8px;font-size:20px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
 .card.w{background:var(--well);border:1px solid var(--line)}
