@@ -223,6 +223,7 @@
       var fit=function(){if(innerWidth<200||innerHeight<100)return;var bar2=slot.closest('.ts-right')?slot.closest('.ts-right').parentElement:slot.parentElement;if(!bar2)return;
         var tight=function(){if(slot.getBoundingClientRect().right>document.documentElement.clientWidth-2||bar2.scrollWidth>bar2.clientWidth+1)return true;var ys=[].filter.call(bar2.children,function(c){return c.offsetParent&&c.getBoundingClientRect().height}).map(function(c){var r=c.getBoundingClientRect();return (r.top+r.bottom)/2});return ys.length>1&&Math.max.apply(0,ys)-Math.min.apply(0,ys)>14};
         bar2.classList.remove('ts-t1','ts-t2');bar2.style.flexWrap='';bar2.style.rowGap='';
+        if(getComputedStyle(bar2).flexDirection.indexOf('column')===0)return; /* a header built to stack (like the homepage on phones) is left as designed */
         if(!tight())return;bar2.classList.add('ts-t1');if(!tight())return;bar2.classList.add('ts-t2');if(!tight())return;bar2.style.flexWrap='wrap';bar2.style.rowGap='8px'};
       fit();addEventListener('resize',fit);addEventListener('load',fit)}
     else{var f=make();f.classList.add('ts-float');document.body.appendChild(f)}
