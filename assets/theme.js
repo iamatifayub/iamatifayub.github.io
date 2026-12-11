@@ -76,7 +76,7 @@
   /* 4 CAPS */
   '.th-cap,html.th-live select{text-transform:capitalize;font-weight:700!important}.th-cap.th-up{text-transform:uppercase}.th-cap small{text-transform:none;font-weight:400!important}h1.th-cap,h2.th-cap{font-weight:inherit!important}',
   /* 3 TEXT: bright and soft text, both modes */
-  'html.th-live.th-live[data-theme=dark] .tw-w{color:#fff!important}html.th-live.th-live[data-theme=dark] .tw-s{color:rgba(255,255,255,.85)!important}html.th-live[data-theme=light] .tw-w{color:#000!important}html.th-live[data-theme=light] .tw-s{color:rgb(51,41,79)!important}',
+  'html.th-live.th-live[data-theme=dark] .tw-w{color:#fff!important}html.th-live.th-live[data-theme=dark] .tw-s{color:rgba(255,255,255,.85)!important}html.th-live[data-theme=light] .tw-w{color:#000!important}html.th-live[data-theme=light] .tw-s{color:var(--tw-soft,rgb(51,41,79))!important}html.th-live details>summary{padding-block:9px}',
   'html.th-live.th-live[data-theme=dark] .tw-b,html.th-live.th-live[data-theme=dark] h1.tw-b,html.th-live.th-live[data-theme=dark] h2.tw-b,html.th-live.th-live[data-theme=dark] h3.tw-b,html.th-live.th-live[data-theme=dark] h4.tw-b{font-weight:700!important}html.th-live.th-live[data-theme=dark] .tw-k{-webkit-text-stroke:.45px currentColor}',
   'html.th-live.th-live[data-theme=dark]:not(.th-app) .tag,html.th-live.th-live[data-theme=dark]:not(.th-app) .tag b,html.th-live.th-live[data-theme=dark]:not(.th-app) .badge,html.th-live.th-live[data-theme=dark]:not(.th-app) .filters button{-webkit-text-stroke:.55px currentColor}html.th-live.th-live[data-theme=dark]:not(.th-app) .brand b,html.th-live.th-live[data-theme=dark]:not(.th-app) .ehead h3{-webkit-text-stroke:.45px currentColor}'
   ].join('\n');

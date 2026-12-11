@@ -98,8 +98,14 @@ details.gk li+li{margin-top:6px}
 #fhdr h1,#fhdr h1.th-cap,#fhdr h1 span{font-weight:700!important}
 ::selection{background:#fdba74;color:#2a1206}
 @media(prefers-reduced-motion:reduce){.knob{transition:none}}
+.mood-row button{min-height:36px}
+[data-theme=dark] #copyMsg{color:#1f0d02}
+.pr:nth-child(1){background:#c2410c}
+.pr:nth-child(3){background:#166534}
+.pr:nth-child(4){color:var(--ink,inherit)}
+html[data-theme=light]{--tw-soft:#5b3a22}
 </style>
-<script src="../assets/theme.js?v=1796932205"></script>
+<script src="../assets/theme.js?v=1796968038"></script>
 </head>
 <body>
 <div class="wrap">
@@ -113,7 +119,7 @@ details.gk li+li{margin-top:6px}
     <span class="knob" id="knob"></span>
    </div>
    <div class="mood-row links" id="moods"></div>
-   <div class="dish"><div class="im"><img id="dimg" src="../assets/food/curry_rice.webp" alt="" width="46" height="46"></div><div><b id="dn">Paneer Makhani Bowl</b><span>What Your AI Might Order</span></div></div>
+   <div class="dish" data-noinvert><div class="im"><img id="dimg" src="../assets/food/curry_rice.webp" alt="" width="46" height="46"></div><div><b id="dn">Paneer Makhani Bowl</b><span>What Your AI Might Order</span></div></div>
   </section>
   <section class="right">
    <div class="sec"><h2>Pick Your Bot</h2>
@@ -121,16 +127,16 @@ details.gk li+li{margin-top:6px}
     <div class="msgl">Message In<div class="seg" id="lang"><button data-v="en" type="button">English</button><button data-v="hl" type="button">Hinglish</button></div></div>
     <div class="plates" id="bots"></div>
     <p class="status" id="st" role="status"></p>
-    <div class="other"><b>Can't Find Your Bot Here?</b><p>Any AI agent that can open links and log in to Zomato or Swiggy works, including ones you run yourself like OpenClaw or Hermes Agent. Copy the message and paste it there</p><button class="btn" id="copyMsg" type="button">Copy Message For My Bot</button></div>
+    <div class="other"><b>Can't Find Your Bot Here?</b><p>Any AI agent that can open links and log in to Zomato or Swiggy works, including ones you run yourself like OpenClaw or Hermes Agent. Copy the message and paste it there</p><button class="btn" id="copyMsg" type="button" data-noinvert>Copy Message For My Bot</button></div>
    </div>
    <div class="sec" style="margin-top:30px"><h2>What Your Bot Will Do</h2><p class="sub">My rulebook teaches your bot to think like a friend who knows your taste</p>
     <div class="promise">
-     <div class="pr"><img src="../assets/food/brain.webp" alt="" width="40" height="40"><b>Learns Your Taste</b><span>It reads your past orders and works out the kind of food you love</span></div>
-     <div class="pr"><img src="../assets/food/speech_balloon.webp" alt="" width="40" height="40"><b>Reads Your Mood</b><span>One quick question about your day. A rough day gets comfort food</span></div>
-     <div class="pr"><img src="../assets/food/leafy_green.webp" alt="" width="40" height="40"><b>Diet Is Law</b><span>Veg, Jain, fasting days and allergies are never broken</span></div>
-     <div class="pr"><img src="../assets/food/counterclockwise_arrows_button.webp" alt="" width="40" height="40"><b>No Boring Repeats</b><span>Same taste you like, a new dish or restaurant</span></div>
-     <div class="pr"><img src="../assets/food/money_bag.webp" alt="" width="40" height="40"><b>Best Offer, Cash First</b><span>It finds a real working offer and prefers Cash On Delivery</span></div>
-     <div class="pr"><img src="../assets/food/fork_and_knife_with_plate.webp" alt="" width="40" height="40"><b>Asks Before Buying</b><span>Nothing is ordered until you say yes. Pick a hint or a full mystery</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/brain.webp" alt="" width="40" height="40"><b>Learns Your Taste</b><span>It reads your past orders and works out the kind of food you love</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/speech_balloon.webp" alt="" width="40" height="40"><b>Reads Your Mood</b><span>One quick question about your day. A rough day gets comfort food</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/leafy_green.webp" alt="" width="40" height="40"><b>Diet Is Law</b><span>Veg, Jain, fasting days and allergies are never broken</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/counterclockwise_arrows_button.webp" alt="" width="40" height="40"><b>No Boring Repeats</b><span>Same taste you like, a new dish or restaurant</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/money_bag.webp" alt="" width="40" height="40"><b>Best Offer, Cash First</b><span>It finds a real working offer and prefers Cash On Delivery</span></div>
+     <div class="pr" data-noinvert><img src="../assets/food/fork_and_knife_with_plate.webp" alt="" width="40" height="40"><b>Asks Before Buying</b><span>Nothing is ordered until you say yes. Pick a hint or a full mystery</span></div>
     </div>
     <details class="gk"><summary>Good To Know</summary><ul>
      <li>This works only with AI agent bots. This page doesn't order anything by itself</li>
