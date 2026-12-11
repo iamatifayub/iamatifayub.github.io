@@ -870,5 +870,24 @@ function pack(){document.querySelectorAll('.skc ul').forEach(ul=>{const li=[...u
  let o=0;rows.forEach(r=>r.items.forEach(x=>x.l.style.order=o++))})}
 addEventListener('load',()=>{pack();setTimeout(pack,600)});addEventListener('resize',pack);mq.addEventListener('change',pack)})();
 </script>
+
+<style id="audit-fixes">
+/* headings bold in both modes */
+html body section h2,html body section h2.th-cap,html body .ptop h2,html body .ptop h2.th-cap{font-weight:700!important}
+/* timeline line stays inside its card */
+#experience .track{overflow:hidden!important}
+/* skills boxes line up with the Skills heading on phones */
+@media(max-width:700px){html body .skgrid{margin-left:0!important;margin-right:0!important}}
+/* live pill: soft green in dark mode, no white glow */
+html:not([data-theme=light]) body .tile .th .st.live.live:not(#z){background:rgba(61,220,151,.14)!important;box-shadow:none!important;color:#7ee8b8!important;-webkit-text-fill-color:#7ee8b8!important;text-shadow:none!important;border-color:rgba(61,220,151,.4)!important}
+html:not([data-theme=light]) body .tile .th .st.live.live:not(#z) *{color:#7ee8b8!important;-webkit-text-fill-color:#7ee8b8!important}
+/* scroll hint never covers content on short screens */
+@media(max-height:560px){.hint{display:none!important}}
+/* top bar: solid enough that text does not show through */
+html body .nav{background:rgba(255,246,255,.94)!important;backdrop-filter:blur(18px) saturate(160%)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important}
+html:not([data-theme=light]) body .nav{background:rgba(13,4,30,.94)!important}
+/* long education chips wrap neatly */
+html body .cap{border-radius:12px!important}
+</style>
 </body>
 </html>
