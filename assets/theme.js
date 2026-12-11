@@ -30,13 +30,13 @@
   var css=[
   /* the switch */
   '.ts{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:58px;height:28px;padding:0 8px;box-sizing:border-box;border-radius:99px;cursor:pointer;font:15px/1 system-ui,sans-serif;flex:none;vertical-align:middle;transition:background .25s,border-color .25s}',
-  '.ts em{font-style:normal;position:relative;z-index:1;line-height:1}',
+  '.ts em{font-style:normal;position:absolute;z-index:1;top:50%;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center;line-height:0;pointer-events:none}.ts em svg{display:block}.ts .ts-m{left:3px}.ts .ts-s{left:31px}html[data-theme=light] .ts .ts-s{color:#5a3d00}html[data-theme=light] .ts .ts-m{color:#5b4b8a}html:not([data-theme=light]) .ts .ts-m{color:#fff}html:not([data-theme=light]) .ts .ts-s{color:rgba(255,255,255,.75)}',
   '.ts .ts-k{position:absolute;top:50%;left:3px;width:22px;height:22px;border-radius:50%;transform:translateY(-50%);transition:transform .25s,background .25s}',
   '.ts[aria-checked=true] .ts-k{transform:translate(28px,-50%)}',
   'button.ts{width:58px!important;height:28px!important;min-height:0!important;min-width:0!important;padding:0 8px!important;margin:0!important;border-radius:99px!important;line-height:1!important;font:15px/1 system-ui,sans-serif!important;box-shadow:none;flex:none!important;transform:none!important}',
   '.ts[aria-checked=false]{background:#1d0b44;border:1px solid #5b3fb5;color:#fff}.ts[aria-checked=false] .ts-k{background:#7c4dff}',
   '.ts[aria-checked=true]{background:#fff;border:1px solid #cdbdf0;color:#2b1060}.ts[aria-checked=true] .ts-k{background:#ffd76a}',
-  'html:not([data-theme=light]) .ts{background:rgba(var(--lgc,124,77,255),.16)!important;border:1px solid rgba(var(--lgc,124,77,255),.55)!important;color:#fff!important}html:not([data-theme=light]) .ts .ts-k{background:rgb(var(--lgc,124,77,255))!important;transform:translate(0,-50%)!important}html[data-theme=light] .ts{background:#fff!important;border:1px solid #cdbdf0!important;color:#2b1060!important}html[data-theme=light] .ts .ts-k{background:#ffd76a!important;transform:translate(28px,-50%)!important}',
+  'html:not([data-theme=light]) .ts{background:rgba(var(--lgc,124,77,255),.16)!important;border:1px solid rgba(var(--lgc,124,77,255),.55)!important;color:#fff!important}html:not([data-theme=light]) .ts .ts-k{background:rgb(var(--lgc,124,77,255))!important;transform:translate(0,-50%)!important}html[data-theme=light] .ts{background:#fff!important;border:1px solid rgba(var(--lgc,124,77,255),.4)!important;color:#2b1060!important}html[data-theme=light] .ts .ts-k{background:#ffd76a!important;transform:translate(28px,-50%)!important}',
    '.ts-float{position:fixed;right:16px;bottom:16px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.35)}',
   '.ts-right{display:inline-flex;align-items:center;gap:12px}.ts-slot{display:inline-flex;align-items:center;margin-left:12px}.ts-slot{margin-left:auto!important}',
   'html.th-nt *,html.th-nt *::before,html.th-nt *::after{transition:none!important}',
@@ -94,7 +94,7 @@
     btns.forEach(function(b){b.setAttribute('aria-checked',m==='light');b.setAttribute('aria-label','Theme: '+(m==='light'?'Light':'Dark')+'. Click to switch')})}
   function make(){
     var b=document.createElement('button');b.type='button';b.className='ts';b.setAttribute('role','switch');
-    b.innerHTML='<span class="ts-k"></span><em>☾</em><em>☀</em>';
+    b.innerHTML='<span class="ts-k"></span><em class="ts-m"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></em><em class="ts-s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></em>';
     b.addEventListener('click',function(){var m=root.getAttribute('data-theme')==='light'?'dark':'light';save(m);apply(m);tint();setTimeout(tw,600)});
     btns.push(b);return b;
   }
