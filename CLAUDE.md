@@ -20,6 +20,12 @@
 11. Pills: only option groups (filters, tabs, choices) get the sliding pill, never action buttons. 28px tall, the word plus at most 10px each side, centred on the text, never past the group edge; Pearl-drop white glass with near-black text, both modes
 12. Homepage: category tags look exactly like Coming Soon; the Live tag is green dewdrop glass with black text and a green dot; the top menu uses the same slim pill
 
+## Quran And Hadith Text (Ask Noor)
+28. English translations of the Quran and Hadith are written in all small letters, except Allah (always capital A) and Muhammad (always capital M). Mandatory
+29. Surahs are chapters of the Quran, never "books". Only hadith collections (Bukhari, Muslim and so on) are books
+30. Every app name is the same size as the Red Flag Detector app name, and bold
+31. Phone and laptop are planned separately for each app: what suits a phone (like a bottom bar) may not suit a laptop. Each app keeps its own design
+
 ## How The Code Is Organised
 13. Colours: every page lists its colours once for dark (:root) and once for light (html[data-theme=light]), as named colours at the top of its styles. Pocket Apps pages share the list in assets/app.css. Nothing works out a light colour by itself: to change a colour, change it in the list
 14. Colours set by code (charts, bars, swatches) use a named colour with the dark value as fallback, like var(--line1,#3ee6b0); the light value goes in the page's light list
