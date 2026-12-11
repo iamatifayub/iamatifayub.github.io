@@ -843,7 +843,7 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- top bar height for even spacing ---------- */
 (()=>{const n=document.querySelector('.nav');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f)})();
 </script>
-<script>(()=>{const h=document.querySelector('.hint');if(!h)return;const f=()=>h.classList.toggle('gone',scrollY>40);addEventListener('scroll',f,{passive:true});f()})();</script>
+<script>(()=>{const h=document.querySelector('.hint');if(!h)return;const f=()=>{const ex=document.getElementById('experience');h.classList.toggle('gone',scrollY>40||(ex&&ex.getBoundingClientRect().top<innerHeight-60))};addEventListener('scroll',f,{passive:true});f()})();</script>
 <script>/* pack skill pills into the fewest rows on phone */
 (()=>{const mq=matchMedia('(max-width:980px)');
 function pack(){document.querySelectorAll('.skc ul').forEach(ul=>{const li=[...ul.children];li.forEach(l=>l.style.order='');if(!mq.matches)return;
