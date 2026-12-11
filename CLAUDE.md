@@ -26,6 +26,13 @@
 30. Every app name is the same size as the Red Flag Detector app name, and bold
 31. Phone and laptop are planned separately for each app: what suits a phone (like a bottom bar) may not suit a laptop. Each app keeps its own design
 
+## My Design Taste (Atif, learned Dec 2026)
+32. I like bold, visual, Gen Z designs with one strong signature element (a dial, a bento, a policy card), never pages that turn into lists or "Excel sheets" halfway down. Every section below the hero must stay as visual as the hero
+33. Designs I already chose stay exactly as chosen (Tara dial, Food dial, Bima's half-circle score gauge). Any new design Claude picks itself (Folio Forge, Compoundly and later) must not use circles
+34. Every label, button, tab and name is Title Case; every sentence starts with a capital letter; headings and app names are bold
+35. Food apps never show non-veg food. Real imagery (veg food photos, 3D illustrations) beats drawn shapes
+36. Use real brand logos for third-party products (bots, apps) instead of letters
+
 ## How The Code Is Organised
 13. Colours: every page lists its colours once for dark (:root) and once for light (html[data-theme=light]), as named colours at the top of its styles. Pocket Apps pages share the list in assets/app.css. Nothing works out a light colour by itself: to change a colour, change it in the list
 14. Colours set by code (charts, bars, swatches) use a named colour with the dark value as fallback, like var(--line1,#3ee6b0); the light value goes in the page's light list
