@@ -572,6 +572,18 @@ html.th-live[data-theme=light]:not(.x1):not(.x2) :where(div.drawer>div.tag,div.h
 html.th-live:not([data-theme=light]):not(.x1):not(.x2) :where(div.ptop>div>h2,section>div.wrap>h1.name,section>div.wrap>h2){font-weight:700!important}
 html.th-live:not([data-theme=light]):not(.x1):not(.x2) :where(div.ecard.acad>div.ehead>h3,div.ecard>div.ehead>h3,div.panel>div.pc>h3,div.ptop>div>h2,div.tiles>a.tile>h3,div.tiles>div.tile.soon>h3,section>div.wrap>h2){-webkit-text-stroke:.45px currentColor}
 </style>
+
+<style id="app-name-colours">
+#rows .tile h3.nm b{font-weight:inherit}
+#rows .tile h3.nm b,#rows .tile h3.nm span{color:#000}
+html:not([data-theme=light]) #rows .tile h3.nm b,html:not([data-theme=light]) #rows .tile h3.nm span{color:#fff}
+#rows .tile h3.nm-tara span{color:#b7871a}html:not([data-theme=light]) #rows .tile h3.nm-tara span{color:#e8c46a}
+#rows .tile h3.nm-comp b{color:#00733f}html:not([data-theme=light]) #rows .tile h3.nm-comp b{color:#3ee6b0}
+#rows .tile h3.nm-bima span{color:#0f766e}html:not([data-theme=light]) #rows .tile h3.nm-bima span{color:#5eead4}
+#rows .tile h3.nm-folio span{color:#2563eb}html:not([data-theme=light]) #rows .tile h3.nm-folio span{color:#60a5fa}
+#rows .tile h3.nm-noor b{color:#0f2a22}#rows .tile h3.nm-noor span{color:#047857}html:not([data-theme=light]) #rows .tile h3.nm-noor b{color:#eafaf3}html:not([data-theme=light]) #rows .tile h3.nm-noor span{color:#34d399}
+#rows .tile h3.nm-food span{color:#ea580c}html:not([data-theme=light]) #rows .tile h3.nm-food span{color:#fb923c}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" data-noinvert></canvas><div class="veil"></div>
@@ -830,11 +842,14 @@ const P=[
 ['Ask Noor','Faith','ask-noor/','Pick a topic or ask your question and see what the Quran and Hadith say, in simple words with the exact text'],
 ['Food By Mood','Food','food-by-mood/','Tell your AI bot your mood and it picks a dish and a restaurant you will love']
 ];
+/* each live app's name in the same colours it has inside the app */
+const NM={'tara/':['Tara','Astro','tara'],'compoundly/':['Compoundly','','comp'],'red-flag-detector/':['Red Flag Detector','','rfd'],'health-policy-ka-sach/':['Bima','Decoder','bima'],'resume-to-website/':['Folio','Forge','folio'],'ask-noor/':['Ask','Noor','noor'],'food-by-mood/':['Food','By Mood','food']};
+const nameH=p=>{const n=NM[p[2]];if(!n)return `<h3>${esc(p[0])}</h3>`;return `<h3 class="nm nm-${n[2]}" data-noinvert><b>${n[0]}</b>${n[1]?` <span>${n[1]}</span>`:''}</h3>`};
 const CATS=['All','Money','Love','Career','Travel','Astrology','Food','Faith'];let cat='All';
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const slug=p=>p[2].replace('/','');
 function rows(){
-  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>(p[2]?`<a class="tile" href="${p[2]}"`:`<div class="tile soon"`)+` style="--d:${Math.min(i,12)*35}ms"><div class="th"><span class="c">${p[1]}</span>${p[2]?'<span class="st live"><i></i>Live</span>':'<span class="st">Coming Soon</span>'}</div><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p>${p[2]?'<span class="go">Open App ↗</span>':''}`+(p[2]?'</a>':'</div>')).join('');
+  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>(p[2]?`<a class="tile" href="${p[2]}"`:`<div class="tile soon"`)+` style="--d:${Math.min(i,12)*35}ms"><div class="th"><span class="c">${p[1]}</span>${p[2]?'<span class="st live"><i></i>Live</span>':'<span class="st">Coming Soon</span>'}</div>${nameH(p)}<p>${esc(p[3])}</p>${p[2]?'<span class="go">Open App ↗</span>':''}`+(p[2]?'</a>':'</div>')).join('');
 }
 rows();
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
