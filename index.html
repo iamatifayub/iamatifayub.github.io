@@ -497,7 +497,7 @@ html[data-theme=light] .tile .c,html[data-theme=light] .cap:not(.hl),html[data-t
 footer{color:var(--muted)!important}
 @media (max-width:560px){.orb .d{font-size:11px!important}}
 </style>
-<script src="assets/theme.js?v=1796968038"></script>
+<script src="assets/theme.js?v=1796981423"></script>
 <style id="home-tweak">
 .name{font-size:clamp(36px,6.4vw,86px)!important;margin-top:-.02em!important;margin-bottom:-.12em!important}
 :root{--L:18px}
@@ -582,6 +582,7 @@ html:not([data-theme=light]) #rows .tile h3.nm b,html:not([data-theme=light]) #r
 #rows .tile h3.nm-bima span{color:#0f766e}html:not([data-theme=light]) #rows .tile h3.nm-bima span{color:#5eead4}
 #rows .tile h3.nm-folio span{color:#2563eb}html:not([data-theme=light]) #rows .tile h3.nm-folio span{color:#60a5fa}
 #rows .tile h3.nm-noor b{color:#0f2a22}#rows .tile h3.nm-noor span{color:#047857}html:not([data-theme=light]) #rows .tile h3.nm-noor b{color:#eafaf3}html:not([data-theme=light]) #rows .tile h3.nm-noor span{color:#34d399}
+#rows .tile h3.nm-rfd b,html:not([data-theme=light]) #rows .tile h3.nm-rfd b{color:#fc0303}
 #rows .tile h3.nm-food span{color:#ea580c}html:not([data-theme=light]) #rows .tile h3.nm-food span{color:#fb923c}
 </style>
 </head>
@@ -843,7 +844,7 @@ const P=[
 ['Food By Mood','Food','food-by-mood/','Tell your AI bot your mood and it picks a dish and a restaurant you will love']
 ];
 /* each live app's name in the same colours it has inside the app */
-const NM={'tara/':['Tara','Astro','tara'],'compoundly/':['Compoundly','','comp'],'red-flag-detector/':['Red Flag Detector','','rfd'],'health-policy-ka-sach/':['Bima','Decoder','bima'],'resume-to-website/':['Folio','Forge','folio'],'ask-noor/':['Ask','Noor','noor'],'food-by-mood/':['Food','By Mood','food']};
+const NM={'tara/':['Tara','Astro','tara'],'compoundly/':['Compoundly','','comp'],'red-flag-detector/':['Red Flag','Detector','rfd'],'health-policy-ka-sach/':['Bima','Decoder','bima'],'resume-to-website/':['Folio','Forge','folio'],'ask-noor/':['Ask','Noor','noor'],'food-by-mood/':['Food','By Mood','food']};
 const nameH=p=>{const n=NM[p[2]];if(!n)return `<h3>${esc(p[0])}</h3>`;return `<h3 class="nm nm-${n[2]}" data-noinvert><b>${n[0]}</b>${n[1]?` <span>${n[1]}</span>`:''}</h3>`};
 const CATS=['All','Money','Love','Career','Travel','Astrology','Food','Faith'];let cat='All';
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
