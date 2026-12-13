@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"/><script>
 /* Phone homepage. Wider screens get the main homepage. */
 (function(){var w=Math.min(screen.width||9999,screen.height||9999)>=760;if(w&&!/[?&]phone\b/.test(location.search)){location.replace('/'+location.hash);return}
-try{history.replaceState(null,'','/'+location.search+location.hash)}catch(e){}
+try{history.replaceState(null,'','/'+location.search.replace(/[?&]t=\d+/,'').replace(/^&/,'?')+location.hash)}catch(e){}
 /* same light/dark memory as the rest of the site: light on every new visit, a dark choice lasts while this tab stays open */
 var K='theme',r=document.documentElement;try{localStorage.removeItem(K)}catch(e){}
 try{var nv=performance.getEntriesByType('navigation')[0];if(!nv||nv.type!=='navigate'||!document.referrer||new URL(document.referrer).host!==location.host)sessionStorage.removeItem(K)}catch(e){}
