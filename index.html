@@ -2,6 +2,8 @@
 <html lang="en" data-own-text data-tilt=".hstats>div,.tiles>.tile,.skc,.kn>div,.cl">
 <head>
 <meta charset="utf-8">
+<script>/* phones get the phone homepage */if(matchMedia('(max-width:759px)').matches&&!/[?&]desktop\b/.test(location.search))location.replace('/m/'+location.hash);</script>
+
 <!--seo-->
 <meta name="description" content="Atif Ayub: IIT Guwahati graduate and business leader at Navi (insurance, collections, control tower), ex-Zomato and CARS24, co-founder of Dwelly. Builder of free daily-use apps for India.">
 <meta name="keywords" content="Atif Ayub, Atif Ayub Navi, Atif Ayub IIT Guwahati, Atif Ayub Zomato, Atif Ayub CARS24, Navi business manager, Navi collections, Navi leadership">
@@ -585,6 +587,27 @@ html:not([data-theme=light]) #rows .tile h3.nm b,html:not([data-theme=light]) #r
 #rows .tile h3.nm-rfd b,html:not([data-theme=light]) #rows .tile h3.nm-rfd b{color:#fc0303}
 #rows .tile h3.nm-food span{color:#b83f07}html:not([data-theme=light]) #rows .tile h3.nm-food span{color:#fb923c}
 </style>
+<style id="amethyst-light">
+/* Light mode colours from the Liquid Amethyst design. Dark mode is not touched. */
+html[data-theme=light]{--tw-soft:#625478;--h2:rgba(238,232,250,0);--h3:rgba(238,232,250,.55)}
+html.th-live[data-theme=light] .tw-w{color:#281943!important}
+html[data-theme=light] body{color:#281943}
+html[data-theme=light] .nav{background:rgba(248,243,255,.86)!important;border-bottom:1px solid #d8c8ef!important}
+html[data-theme=light] .drawer{background:rgba(248,243,255,.97)!important}
+html[data-theme=light] :is(.ecard,.pc,.skc,.tile,a.tile,.cl,.full,.hstats>div,.kb){background:linear-gradient(145deg,#f9f5ff,#eee3fc)!important;border:1px solid #fff!important;box-shadow:0 5px 16px rgba(103,65,165,.07)!important}
+html[data-theme=light] :is(.badge,.cap,span.c){background:#e9dfff!important;border-color:#d8c8ef!important;color:#4b2f7a!important}
+html[data-theme=light] .ski{background:#ede4fb!important;border-color:#d9c6f2!important;color:#4b2f7a!important}
+html[data-theme=light] :is(h1,h2,h3,h4){color:#281943}
+html[data-theme=light] .nav a.on,html[data-theme=light] .links a.on{color:#7041bd!important}
+html[data-theme=light] .tag,html[data-theme=light] .tag b{color:#7041bd!important}
+html[data-theme=light] .hint{background:rgba(248,243,255,.7)!important;border-color:#d8c8ef!important;color:#625478!important}
+html.th-live.th-live[data-theme=light] section h2.th-cap{background:linear-gradient(115deg,#39205d,#8953cc 85%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html.th-live.th-live[data-theme=light] :is(h3,h4,.ecard h3,.hstats b,.tile h3,.cl b){color:#211437!important}
+html.th-live.th-live[data-theme=light] .hstats b{color:#7045a5!important}
+html.th-live.th-live[data-theme=light] section .tag,html.th-live.th-live[data-theme=light] section .tag b{color:#7041a9!important;-webkit-text-fill-color:#7041a9!important}
+html.th-live.th-live[data-theme=light] :is(.sub,.tw-s){color:#665779!important}
+html[data-theme=light] .divline{background:linear-gradient(90deg,transparent,#d8c8ef 12%,#d8c8ef 88%,transparent)!important}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" data-noinvert></canvas><div class="veil"></div>
@@ -724,7 +747,7 @@ $('#yr').textContent=new Date().getFullYear();
   function frame(t){
     mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;rot+=reduce?0:.0016;
     cx.clearRect(0,0,W,H);
-    const LT=document.documentElement.getAttribute('data-theme')==='light';const gk=W+'x'+H+LT;if(frame.gk!==gk){const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);if(LT){g.addColorStop(0,'#e9dcff');g.addColorStop(.5,'#f4edff');g.addColorStop(1,'#fbf8ff')}else{g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b')}frame.gk=gk;frame.g=g}cx.fillStyle=frame.g;cx.fillRect(0,0,W,H);
+    const LT=document.documentElement.getAttribute('data-theme')==='light';const gk=W+'x'+H+LT;if(frame.gk!==gk){const g=cx.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,Math.max(W,H)*.9);if(LT){g.addColorStop(0,'#d9c8f8');g.addColorStop(.45,'#eee8fa');g.addColorStop(1,'#eee8fa')}else{g.addColorStop(0,'#2a0d63');g.addColorStop(.5,'#160538');g.addColorStop(1,'#0b011b')}frame.gk=gk;frame.g=g}cx.fillStyle=frame.g;cx.fillRect(0,0,W,H);
     const small=W<760;
     const R=Math.min(W,H)*(small?.34:.3)*(1-scrollK*.12);
     const ox=(small?W*.66:W*.75)-scrollK*W*(small?.1:.22)+mx*30,oy=H*(small?.3:.5)+my*24;
