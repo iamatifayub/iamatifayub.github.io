@@ -449,8 +449,20 @@ if(theme)theme.onclick=()=>{const m=root.getAttribute('data-theme')==='dark'?'li
 /* project filters */
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.project').forEach(p=>p.style.display=b.textContent==='All'||p.dataset.category===b.textContent?'grid':'none')});
 /* menu follows the section on screen */
+/* menu: a tap lands the section's start just below the top bar (measured on every phone), and the right pill lights up */
 const nav=[...document.querySelectorAll('.nav a')],sec=[...document.querySelectorAll('main section')];
-function update(){let i=0;sec.forEach((s,j)=>{if(s.getBoundingClientRect().top<160)i=j});nav.forEach((a,j)=>a.classList.toggle('active',i===j))}
-addEventListener('scroll',update,{passive:true});update();
+const hdr=()=>Math.round(document.querySelector('header').getBoundingClientRect().height);
+const anchorOf=s=>s.id==='home'?s:(s.querySelector(':scope>.section-kicker')||s);
+let lock=0;
+function update(){if(Date.now()<lock)return;const line=hdr()+48;let i=0;sec.forEach((s,j)=>{if(anchorOf(s).getBoundingClientRect().top<=line)i=j});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=sec.length-1;nav.forEach((a,j)=>a.classList.toggle('active',i===j))}
+function go(id,smooth){const s=document.getElementById(id);if(!s)return;const i=sec.indexOf(s);const y=id==='home'?0:anchorOf(s).getBoundingClientRect().top+scrollY-hdr()-14;
+ nav.forEach((a,j)=>a.classList.toggle('active',j===i));lock=Date.now()+(smooth?900:0);scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'})}
+nav.forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);e.preventDefault();go(id,true);try{history.replaceState(null,'','#'+id)}catch(x){}}));
+/* just enough room after the footer for Contact to reach the top bar on tall phones */
+const pad=()=>{const f=document.querySelector('footer');if(!f)return;f.style.marginBottom='0px';const k=anchorOf(document.getElementById('contact'));const need=innerHeight-hdr()-14-(document.documentElement.scrollHeight-(k.getBoundingClientRect().top+scrollY));f.style.marginBottom=Math.max(0,Math.ceil(need))+'px'};
+pad();addEventListener('resize',pad);addEventListener('load',pad);
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+if(location.hash&&document.getElementById(location.hash.slice(1)))addEventListener('load',()=>setTimeout(()=>go(location.hash.slice(1),false),60));
+update();
 }
 </script></body></html>
