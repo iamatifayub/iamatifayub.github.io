@@ -55,6 +55,18 @@ h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; line-height: 1.12; }
 .page > .layer:first-child { color: var(--ink); }
 .layer p + p { margin-top: .3em; }
 .around { opacity: .5; }
+
+/* A long page: folded text, and what happens when it is tapped */
+.layer > div { transition: max-height .5s cubic-bezier(.4, 0, .2, 1), mask-position .5s, opacity .5s; }
+.folded { position: relative; cursor: pointer; }
+.folded > div, .away > div { overflow: hidden; }
+.folded > div { mask: linear-gradient(#000 calc(100% - 2.4em), transparent); }
+.folded > .icon { position: absolute; bottom: -14px; inset-inline-start: calc(50% - 11px); width: 22px; height: 22px; color: var(--quiet); transition: transform .4s; }
+.filling > div { overflow-y: auto; mask: none; scrollbar-width: none; }
+.filling > .icon { transform: rotate(180deg); }
+.away { margin-top: 0 !important; transition: margin .5s; }
+.away > div { opacity: 0; mask: linear-gradient(#000 33%, transparent 66%) 0 100% / 100% 300%; }
+.away > .icon { display: none; }
 .where { margin-top: 24px; font-size: 15px; color: var(--quiet); }
 .where b { color: var(--ink); margin-right: 2px; }
 .opening .quran { font-size: clamp(48px, 16vw, 74px); line-height: 1.7; }
