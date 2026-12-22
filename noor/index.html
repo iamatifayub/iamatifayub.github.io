@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="silver">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; media-src https://cdn.islamic.network; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types noor">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eceef0">
+<meta name="description" content="Read the Quran, Hadith and duas one page at a time">
+<title>Noor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/192.png">
+<link rel="preload" href="fonts/mushaf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <div id="ribbon" class="ribbon"></div>
+  <main id="feed" tabindex="0"></main>
+  <footer id="bottom" hidden>
+    <p id="hint" hidden></p>
+    <div id="progress"></div>
+    <div id="actions"></div>
+  </footer>
+</div>
+<section id="welcome" hidden>
+  <div class="ribbon down"></div>
+</section>
+<div id="say" role="status" popover="manual"></div>
+<noscript>Noor needs JavaScript to show the pages</noscript>
+<svg hidden>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5L8 12l6.500 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.500 5L16 12l-6.500 7"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><path d="M15.500 15.500L20 20M4.500 10.500l1.700-4.300 4.300-1.700 4.300 1.700 1.700 4.300-1.700 4.300-4.300 1.700-4.300-1.700z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 3.500l3.600 1.700.9 3.800-2.300 3h-4.400l-2.300-3 .9-3.800zM4.500 20.500l1.500-4.500 3.500-1.500h5l3.500 1.500 1.500 4.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-meaning" viewBox="0 0 24 24"><path d="M12 7c-2-1.600-4.800-2-8-2v13c3.200 0 6 .4 8 2 2-1.600 4.800-2 8-2V5c-3.200 0-6 .4-8 2zM12 7v13"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 3.500h10v17l-5-4-5 4z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.800 16.500 8M5 13v7h14v-7"/></symbol>
+  <symbol id="i-google" viewBox="0 0 48 48"><g stroke="none"><path fill="#ea4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285f4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#fbbc05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34a853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></g></symbol>
+</svg>
+</body>
+</html>

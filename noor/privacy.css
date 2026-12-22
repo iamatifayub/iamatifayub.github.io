@@ -1,0 +1,8 @@
+@font-face { font-family: Ubuntu; src: url(fonts/ubuntu-400.woff2); }
+@font-face { font-family: Ubuntu; src: url(fonts/ubuntu-700.woff2); font-weight: 700; }
+body { max-width: 640px; margin: 0 auto; padding: 40px 28px 60px; background: #e5e7ea; color: #363c45; font: 18px/1.55 Ubuntu, sans-serif; }
+h1, h2 { color: #14171b; letter-spacing: -.02em; line-height: 1.15; }
+h1 { font-size: 34px; }
+h2 { font-size: 20px; margin: 30px 0 6px; }
+p { margin: 0 0 10px; }
+a { color: #0b6b4d; font-weight: 700; }
