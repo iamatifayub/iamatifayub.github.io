@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Bir kere internete bağlan, telefonunda bir kopya saklayayım",
 "Try Again": "Tekrar dene",
 "No Internet For The Recitation": "Kur'an dinlemek için internet yok",
-"Connect To The Internet To Sign Out": "Çıkış yapmak için internete bağlan",
 "Could Not Delete. Try Again": "Silinemedi. Tekrar dene",
 "Copied": "Kopyalandı",
 "Could Not Copy": "Kopyalanamadı",
@@ -153,5 +152,8 @@
 "After Prayer": "Namazdan sonra",
 "Fasting": "Oruç",
 "Rain And Wind": "Yağmur ve rüzgâr",
-"Sneezing": "Hapşırmak"
+"Sneezing": "Hapşırmak",
+"Sign Out Without Internet?": "İnternetsiz çıkış yapılsın mı?",
+"Pages you saved just now may be lost": "Az önce kaydettiğin sayfalar kaybolabilir",
+"Sign Out Anyway": "Yine de çıkış yap"
 }

@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Ga één keer op internet, dan bewaar ik een kopie op je telefoon",
 "Try Again": "Probeer opnieuw",
 "No Internet For The Recitation": "Geen internet om te luisteren",
-"Connect To The Internet To Sign Out": "Je hebt internet nodig om uit te loggen",
 "Could Not Delete. Try Again": "Verwijderen lukte niet. Probeer het opnieuw",
 "Copied": "Gekopieerd",
 "Could Not Copy": "Kopiëren lukte niet",
@@ -153,5 +152,8 @@
 "After Prayer": "Na het gebed",
 "Fasting": "Vasten",
 "Rain And Wind": "Regen en wind",
-"Sneezing": "Niezen"
+"Sneezing": "Niezen",
+"Sign Out Without Internet?": "Uitloggen zonder internet?",
+"Pages you saved just now may be lost": "Pagina's die je net hebt bewaard kunnen verloren gaan",
+"Sign Out Anyway": "Toch uitloggen"
 }

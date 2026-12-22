@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Conéctate a internet una vez y guardaré una copia en tu teléfono",
 "Try Again": "Probar otra vez",
 "No Internet For The Recitation": "No hay internet para la recitación",
-"Connect To The Internet To Sign Out": "Conéctate a internet para salir",
 "Could Not Delete. Try Again": "No se pudo borrar. Prueba otra vez",
 "Copied": "Copiado",
 "Could Not Copy": "No se pudo copiar",
@@ -153,5 +152,8 @@
 "After Prayer": "Después del rezo",
 "Fasting": "El ayuno",
 "Rain And Wind": "La lluvia y el viento",
-"Sneezing": "Cuando estornudo"
+"Sneezing": "Cuando estornudo",
+"Sign Out Without Internet?": "¿Salir sin internet?",
+"Pages you saved just now may be lost": "Las páginas que acabas de guardar pueden perderse",
+"Sign Out Anyway": "Salir de todos modos"
 }

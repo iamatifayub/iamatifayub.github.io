@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "एक बार इंटरनेट से जुड़ें, मैं आपके फ़ोन पर कॉपी रख लूंगा",
 "Try Again": "दोबारा कोशिश करें",
 "No Internet For The Recitation": "तिलावत सुनने के लिए इंटरनेट नहीं है",
-"Connect To The Internet To Sign Out": "साइन आउट के लिए इंटरनेट से जुड़ें",
 "Could Not Delete. Try Again": "डिलीट नहीं हो सका। दोबारा कोशिश करें",
 "Copied": "कॉपी हो गया",
 "Could Not Copy": "कॉपी नहीं हो सका",
@@ -153,5 +152,8 @@
 "After Prayer": "नमाज़ के बाद",
 "Fasting": "रोज़ा",
 "Rain And Wind": "बारिश और हवा",
-"Sneezing": "छींक"
+"Sneezing": "छींक",
+"Sign Out Without Internet?": "बिना इंटरनेट के साइन आउट करें?",
+"Pages you saved just now may be lost": "अभी-अभी सेव किए गए पेज खो सकते हैं",
+"Sign Out Anyway": "फिर भी साइन आउट करें"
 }

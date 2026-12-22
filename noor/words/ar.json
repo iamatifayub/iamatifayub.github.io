@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "اتصل بالإنترنت مرة واحدة وسأحفظ نسخة على هاتفك",
 "Try Again": "حاول مرة أخرى",
 "No Internet For The Recitation": "لا يوجد إنترنت لسماع التلاوة",
-"Connect To The Internet To Sign Out": "اتصل بالإنترنت لتسجيل الخروج",
 "Could Not Delete. Try Again": "لم يتم الحذف. حاول مرة أخرى",
 "Copied": "تم النسخ",
 "Could Not Copy": "لم يتم النسخ",
@@ -153,5 +152,8 @@
 "After Prayer": "بعد الصلاة",
 "Fasting": "الصيام",
 "Rain And Wind": "المطر والريح",
-"Sneezing": "العطاس"
+"Sneezing": "العطاس",
+"Sign Out Without Internet?": "تسجيل الخروج دون إنترنت؟",
+"Pages you saved just now may be lost": "قد تضيع الصفحات التي حفظتها للتو",
+"Sign Out Anyway": "تسجيل الخروج على أي حال"
 }

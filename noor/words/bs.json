@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Spoji se jednom na internet i sačuvat ću kopiju na tvom telefonu",
 "Try Again": "Pokušaj opet",
 "No Internet For The Recitation": "Nema interneta za slušanje",
-"Connect To The Internet To Sign Out": "Spoji se na internet da se odjaviš",
 "Could Not Delete. Try Again": "Brisanje nije uspjelo. Pokušaj opet",
 "Copied": "Kopirano",
 "Could Not Copy": "Kopiranje nije uspjelo",
@@ -153,5 +152,8 @@
 "After Prayer": "Poslije namaza",
 "Fasting": "Post",
 "Rain And Wind": "Kiša i vjetar",
-"Sneezing": "Kihanje"
+"Sneezing": "Kihanje",
+"Sign Out Without Internet?": "Odjaviti se bez interneta?",
+"Pages you saved just now may be lost": "Stranice koje si upravo sačuvao mogu se izgubiti",
+"Sign Out Anyway": "Ipak se odjavi"
 }

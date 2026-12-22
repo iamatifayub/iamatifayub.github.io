@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Sambungkan internet sekali saja, nanti aku simpan salinannya di HP kamu",
 "Try Again": "Coba lagi",
 "No Internet For The Recitation": "Tidak ada internet untuk mendengarkan bacaan",
-"Connect To The Internet To Sign Out": "Sambungkan internet untuk keluar",
 "Could Not Delete. Try Again": "Tidak bisa dihapus. Coba lagi",
 "Copied": "Tersalin",
 "Could Not Copy": "Tidak bisa disalin",
@@ -153,5 +152,8 @@
 "After Prayer": "Setelah shalat",
 "Fasting": "Puasa",
 "Rain And Wind": "Hujan dan angin",
-"Sneezing": "Bersin"
+"Sneezing": "Bersin",
+"Sign Out Without Internet?": "Keluar tanpa internet?",
+"Pages you saved just now may be lost": "Halaman yang baru saja disimpan bisa hilang",
+"Sign Out Anyway": "Tetap keluar"
 }

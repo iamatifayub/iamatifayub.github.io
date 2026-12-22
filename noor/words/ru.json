@@ -41,7 +41,6 @@
 "Connect once and I will keep a copy on your phone": "Подключись к интернету один раз, и я сохраню копию на твоём телефоне",
 "Try Again": "Ещё раз",
 "No Internet For The Recitation": "Нет интернета, чтобы слушать Коран",
-"Connect To The Internet To Sign Out": "Чтобы выйти, нужен интернет",
 "Could Not Delete. Try Again": "Не получилось удалить. Попробуй ещё раз",
 "Copied": "Скопировано",
 "Could Not Copy": "Не получилось скопировать",
@@ -153,5 +152,8 @@
 "After Prayer": "После намаза",
 "Fasting": "Пост",
 "Rain And Wind": "Дождь и ветер",
-"Sneezing": "Чихание"
+"Sneezing": "Чихание",
+"Sign Out Without Internet?": "Выйти без интернета?",
+"Pages you saved just now may be lost": "Только что сохранённые страницы могут пропасть",
+"Sign Out Anyway": "Всё равно выйти"
 }
