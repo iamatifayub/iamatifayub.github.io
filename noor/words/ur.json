@@ -85,12 +85,10 @@
 "Share Picture": "تصویر شیئر کریں",
 "Save Picture": "تصویر محفوظ کریں",
 "Copy Text": "لکھائی کاپی کریں",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "ہر آیت، حدیث اور دعا ایک پروگرام نے نیچے لکھی کتابوں اور جگہوں سے کاپی کی ہے۔ اے آئی نہ کچھ لکھتی ہے، نہ بدلتی ہے، نہ سمجھاتی ہے",
 "Translation": "ترجمہ",
 "Recitation": "تلاوت",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "تمام 6,236 آیتوں کے حروف ایک دوسری کاپی سے ملائے گئے، اور وہ ایک جیسے ہیں",
 "In English, all words are in small letters except Allah and Muhammad": "انگریزی میں اللہ اور محمد کے سوا سب لفظ چھوٹے حروف میں ہیں",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "انگریزی، اردو، فرانسیسی، ترکی، روسی، انڈونیشی اور بنگالی میں۔ باقی زبانوں میں انگریزی نظر آتی ہے",
 "The dark words are the dua. The light words are the rest of the ayah": "گہرے لفظ دعا ہیں۔ ہلکے لفظ باقی آیت ہیں",
 "Each dua from a hadith names the book it comes from": "حدیث کی ہر دعا کے ساتھ اس کی کتاب کا نام ہے",
 "Money, Work And Study": "پیسہ، کام اور پڑھائی",
@@ -155,5 +153,10 @@
 "Sneezing": "چھینک",
 "Sign Out Without Internet?": "انٹرنیٹ کے بغیر سائن آؤٹ کریں؟",
 "Pages you saved just now may be lost": "ابھی محفوظ کیے گئے صفحات کھو سکتے ہیں",
-"Sign Out Anyway": "پھر بھی سائن آؤٹ کریں"
+"Sign Out Anyway": "پھر بھی سائن آؤٹ کریں",
+"AI Translation": "AI ترجمہ",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "قرآن، اس کے ترجمے اور اس کی تفسیر ایک پروگرام نیچے دیے گئے ذرائع سے نقل کرتا ہے۔ AI اس میں کچھ نہیں لکھتا، نہ بدلتا ہے اور نہ سمجھاتا ہے",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "جن احادیث اور دعاؤں پر AI ترجمہ لکھا ہے، ان کا ترجمہ AI نے کیا ہے۔ ان میں غلطی ہو سکتی ہے، اس لیے اہم بات کسی عالم سے پوچھیں",
+"Where there is no printed translation, the page says AI Translation or shows English": "جہاں چھپا ہوا ترجمہ نہیں ہے، وہاں AI ترجمہ لکھا ہوتا ہے یا انگریزی نظر آتی ہے",
+"Noor added the words of respect after the names": "ناموں کے بعد ادب کے الفاظ نور نے شامل کیے ہیں"
 }

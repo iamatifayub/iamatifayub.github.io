@@ -85,12 +85,10 @@
 "Share Picture": "Partager l'image",
 "Save Picture": "Enregistrer l'image",
 "Copy Text": "Copier le texte",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Chaque verset, hadith et doua est copié par un programme depuis les sources ci-dessous. Aucune IA n'écrit, ne change ou n'explique quoi que ce soit",
 "Translation": "Traduction",
 "Recitation": "Récitation",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "Les lettres des 6 236 versets ont été comparées avec une deuxième copie, et elles sont pareilles",
 "In English, all words are in small letters except Allah and Muhammad": "En anglais, tous les mots sont en minuscules sauf Allah et Muhammad",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "En anglais, ourdou, français, turc, russe, indonésien et bengali. Pour les autres langues, c'est en anglais",
 "The dark words are the dua. The light words are the rest of the ayah": "Les mots foncés sont la doua. Les mots clairs sont le reste du verset",
 "Each dua from a hadith names the book it comes from": "Chaque doua tirée d'un hadith donne le nom de son livre",
 "Money, Work And Study": "Argent, travail et études",
@@ -155,5 +153,10 @@
 "Sneezing": "Quand on éternue",
 "Sign Out Without Internet?": "Se déconnecter sans Internet ?",
 "Pages you saved just now may be lost": "Les pages que tu viens de garder peuvent être perdues",
-"Sign Out Anyway": "Se déconnecter quand même"
+"Sign Out Anyway": "Se déconnecter quand même",
+"AI Translation": "Traduction par IA",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Le Coran, ses traductions et ses sens sont copiés par un programme depuis les sources ci-dessous. Aucune IA n'en écrit, n'en change ou n'en explique quoi que ce soit",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Les hadiths et les douas marqués Traduction par IA ont été traduits par une IA. Ils peuvent contenir des erreurs, alors demande à un savant quand c'est important",
+"Where there is no printed translation, the page says AI Translation or shows English": "Quand il n'y a pas de traduction imprimée, la page indique Traduction par IA ou s'affiche en anglais",
+"Noor added the words of respect after the names": "Noor a ajouté les mots de respect après les noms"
 }

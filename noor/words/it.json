@@ -85,12 +85,10 @@
 "Share Picture": "Condividi immagine",
 "Save Picture": "Salva immagine",
 "Copy Text": "Copia testo",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Ogni versetto, hadith e dua è copiato da un programma dalle fonti qui sotto. Nessuna IA scrive, cambia o spiega niente",
 "Translation": "Traduzione",
 "Recitation": "Recitazione",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "Le lettere di tutti i 6.236 versetti sono state confrontate con una seconda copia, e sono uguali",
 "In English, all words are in small letters except Allah and Muhammad": "In inglese, tutte le parole sono in minuscolo tranne Allah e Muhammad",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "In inglese, urdu, francese, turco, russo, indonesiano e bengalese. Per le altre lingue è in inglese",
 "The dark words are the dua. The light words are the rest of the ayah": "Le parole scure sono la dua. Le parole chiare sono il resto del versetto",
 "Each dua from a hadith names the book it comes from": "Ogni dua presa da un hadith dice da quale libro viene",
 "Money, Work And Study": "Soldi, lavoro e studio",
@@ -155,5 +153,10 @@
 "Sneezing": "Quando starnutisco",
 "Sign Out Without Internet?": "Uscire senza internet?",
 "Pages you saved just now may be lost": "Le pagine appena salvate potrebbero andare perse",
-"Sign Out Anyway": "Esci comunque"
+"Sign Out Anyway": "Esci comunque",
+"AI Translation": "Traduzione IA",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Il Corano, le sue traduzioni e i suoi significati sono copiati da un programma dalle fonti qui sotto. Nessuna IA ne scrive, cambia o spiega qualcosa",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Gli hadith e le dua con la scritta Traduzione IA sono stati tradotti da una IA. Possono contenere errori, quindi chiedi a un sapiente quando è importante",
+"Where there is no printed translation, the page says AI Translation or shows English": "Dove non c'è una traduzione stampata, la pagina dice Traduzione IA o appare in inglese",
+"Noor added the words of respect after the names": "Noor ha aggiunto le parole di rispetto dopo i nomi"
 }

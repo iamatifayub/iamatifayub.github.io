@@ -85,12 +85,10 @@
 "Share Picture": "Bagikan gambar",
 "Save Picture": "Simpan gambar",
 "Copy Text": "Salin teks",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Setiap ayat, hadis, dan doa disalin oleh program dari sumber di bawah ini. AI tidak menulis, mengubah, atau menjelaskan apa pun",
 "Translation": "Terjemahan",
 "Recitation": "Bacaan Al-Qur'an",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "Huruf dari semua 6.236 ayat sudah dibandingkan dengan salinan kedua, dan semuanya sama",
 "In English, all words are in small letters except Allah and Muhammad": "Dalam bahasa Inggris, semua kata memakai huruf kecil kecuali Allah dan Muhammad",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "Dalam bahasa Inggris, Urdu, Prancis, Turki, Rusia, Indonesia, dan Bengali. Bahasa lain memakai bahasa Inggris",
 "The dark words are the dua. The light words are the rest of the ayah": "Kata yang gelap adalah doanya. Kata yang terang adalah sisa ayatnya",
 "Each dua from a hadith names the book it comes from": "Setiap doa dari hadis menyebut nama kitab asalnya",
 "Money, Work And Study": "Uang, kerja, dan belajar",
@@ -155,5 +153,10 @@
 "Sneezing": "Bersin",
 "Sign Out Without Internet?": "Keluar tanpa internet?",
 "Pages you saved just now may be lost": "Halaman yang baru saja disimpan bisa hilang",
-"Sign Out Anyway": "Tetap keluar"
+"Sign Out Anyway": "Tetap keluar",
+"AI Translation": "Terjemahan AI",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Al-Quran, terjemahan, dan maknanya disalin oleh program dari sumber di bawah. AI tidak menulis, mengubah, atau menjelaskan apa pun darinya",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Hadis dan doa bertanda Terjemahan AI diterjemahkan oleh AI. Bisa ada kesalahan, jadi tanyakan kepada ulama untuk hal yang penting",
+"Where there is no printed translation, the page says AI Translation or shows English": "Jika tidak ada terjemahan cetak, halaman bertuliskan Terjemahan AI atau tampil dalam bahasa Inggris",
+"Noor added the words of respect after the names": "Noor menambahkan kata-kata penghormatan setelah nama"
 }

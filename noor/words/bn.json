@@ -85,12 +85,10 @@
 "Share Picture": "ছবি শেয়ার করুন",
 "Save Picture": "ছবি সেভ করুন",
 "Copy Text": "লেখা কপি করুন",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "প্রতিটি আয়াত, হাদিস ও দোয়া নিচের জায়গাগুলো থেকে একটা প্রোগ্রাম কপি করেছে। এআই এর কিছুই লেখে না, বদলায় না, বোঝায়ও না",
 "Translation": "অনুবাদ",
 "Recitation": "তেলাওয়াত",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "৬,২৩৬ আয়াতের সব অক্ষর আরেকটা কপির সঙ্গে মিলিয়ে দেখা হয়েছে, সব মিলেছে",
 "In English, all words are in small letters except Allah and Muhammad": "ইংরেজিতে আল্লাহ আর মুহাম্মদ ছাড়া সব শব্দ ছোট হাতের অক্ষরে",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "ইংরেজি, উর্দু, ফরাসি, তুর্কি, রুশ, ইন্দোনেশীয় ও বাংলায় আছে। অন্য ভাষায় ইংরেজি দেখাবে",
 "The dark words are the dua. The light words are the rest of the ayah": "গাঢ় শব্দগুলো দোয়া। হালকা শব্দগুলো আয়াতের বাকি অংশ",
 "Each dua from a hadith names the book it comes from": "হাদিসের প্রতিটি দোয়ার সঙ্গে তার বইয়ের নাম আছে",
 "Money, Work And Study": "টাকা, কাজ ও পড়াশোনা",
@@ -155,5 +153,10 @@
 "Sneezing": "হাঁচি",
 "Sign Out Without Internet?": "ইন্টারনেট ছাড়াই সাইন আউট করবেন?",
 "Pages you saved just now may be lost": "এইমাত্র সেভ করা পাতাগুলো হারিয়ে যেতে পারে",
-"Sign Out Anyway": "তবুও সাইন আউট করুন"
+"Sign Out Anyway": "তবুও সাইন আউট করুন",
+"AI Translation": "AI অনুবাদ",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "কুরআন, তার অনুবাদ ও তাফসির একটি প্রোগ্রাম নিচের উৎস থেকে কপি করে। AI এর কিছুই লেখে না, বদলায় না বা ব্যাখ্যা করে না",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "যে হাদিস ও দোয়ায় AI অনুবাদ লেখা আছে, তা AI অনুবাদ করেছে। এতে ভুল থাকতে পারে, তাই প্রয়োজনে আলেমকে জিজ্ঞাসা করুন",
+"Where there is no printed translation, the page says AI Translation or shows English": "যেখানে ছাপা অনুবাদ নেই, সেখানে AI অনুবাদ লেখা থাকে অথবা ইংরেজি দেখায়",
+"Noor added the words of respect after the names": "নামের পরে সম্মানের শব্দগুলো নূর যোগ করেছে"
 }

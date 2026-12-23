@@ -85,12 +85,10 @@
 "Share Picture": "Поделиться картинкой",
 "Save Picture": "Сохранить картинку",
 "Copy Text": "Скопировать текст",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Каждый аят, хадис и дуа скопированы программой из источников ниже. ИИ ничего здесь не пишет, не меняет и не объясняет",
 "Translation": "Перевод",
 "Recitation": "Чтение Корана",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "Буквы всех 6236 аятов сравнили со второй копией, и они совпали",
 "In English, all words are in small letters except Allah and Muhammad": "На английском все слова с маленькой буквы, кроме Аллах и Мухаммад",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "На английском, урду, французском, турецком, русском, индонезийском и бенгальском. Для других языков показан английский",
 "The dark words are the dua. The light words are the rest of the ayah": "Тёмные слова — это дуа. Светлые слова — остальная часть аята",
 "Each dua from a hadith names the book it comes from": "У каждого дуа из хадиса написано, из какой оно книги",
 "Money, Work And Study": "Деньги, работа и учёба",
@@ -155,5 +153,10 @@
 "Sneezing": "Чихание",
 "Sign Out Without Internet?": "Выйти без интернета?",
 "Pages you saved just now may be lost": "Только что сохранённые страницы могут пропасть",
-"Sign Out Anyway": "Всё равно выйти"
+"Sign Out Anyway": "Всё равно выйти",
+"AI Translation": "Перевод ИИ",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Коран, его переводы и толкования программа копирует из источников ниже. ИИ ничего в них не пишет, не меняет и не объясняет",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Хадисы и дуа с пометкой Перевод ИИ перевёл ИИ. В них могут быть ошибки, поэтому в важном спроси учёного",
+"Where there is no printed translation, the page says AI Translation or shows English": "Где нет печатного перевода, стоит пометка Перевод ИИ или показан английский",
+"Noor added the words of respect after the names": "Слова почтения после имён добавил Noor"
 }

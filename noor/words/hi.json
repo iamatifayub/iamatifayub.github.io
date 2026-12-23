@@ -85,12 +85,10 @@
 "Share Picture": "तस्वीर शेयर करें",
 "Save Picture": "तस्वीर सेव करें",
 "Copy Text": "लिखाई कॉपी करें",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "हर आयत, हदीस और दुआ एक प्रोग्राम ने नीचे लिखी किताबों और जगहों से कॉपी की है। एआई न कुछ लिखता है, न बदलता है, न समझाता है",
 "Translation": "तर्जुमा",
 "Recitation": "तिलावत",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "सभी 6,236 आयतों के अक्षर एक दूसरी कॉपी से मिलाए गए, और वे एक जैसे हैं",
 "In English, all words are in small letters except Allah and Muhammad": "अंग्रेज़ी में अल्लाह और मुहम्मद को छोड़कर सब शब्द छोटे अक्षरों में हैं",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "अंग्रेज़ी, उर्दू, फ़्रेंच, तुर्की, रूसी, इंडोनेशियाई और बंगाली में। बाकी भाषाओं में अंग्रेज़ी दिखती है",
 "The dark words are the dua. The light words are the rest of the ayah": "गहरे शब्द दुआ हैं। हल्के शब्द बाकी आयत हैं",
 "Each dua from a hadith names the book it comes from": "हदीस की हर दुआ के साथ उसकी किताब का नाम है",
 "Money, Work And Study": "पैसा, काम और पढ़ाई",
@@ -155,5 +153,10 @@
 "Sneezing": "छींक",
 "Sign Out Without Internet?": "बिना इंटरनेट के साइन आउट करें?",
 "Pages you saved just now may be lost": "अभी-अभी सेव किए गए पेज खो सकते हैं",
-"Sign Out Anyway": "फिर भी साइन आउट करें"
+"Sign Out Anyway": "फिर भी साइन आउट करें",
+"AI Translation": "AI अनुवाद",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "क़ुरआन, उसके अनुवाद और उसके मतलब एक प्रोग्राम नीचे दिए स्रोतों से कॉपी करता है। AI इसमें कुछ नहीं लिखता, बदलता या समझाता",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "जिन हदीस और दुआओं पर AI अनुवाद लिखा है, उनका अनुवाद AI ने किया है। उनमें ग़लती हो सकती है, इसलिए ज़रूरी बात किसी आलिम से पूछें",
+"Where there is no printed translation, the page says AI Translation or shows English": "जहाँ छपा हुआ अनुवाद नहीं है, वहाँ AI अनुवाद लिखा होता है या अंग्रेज़ी दिखती है",
+"Noor added the words of respect after the names": "नामों के बाद इज़्ज़त के शब्द नूर ने जोड़े हैं"
 }

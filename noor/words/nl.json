@@ -85,12 +85,10 @@
 "Share Picture": "Deel plaatje",
 "Save Picture": "Bewaar plaatje",
 "Copy Text": "Kopieer tekst",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Elk vers, elke hadith en elke dua is door een programma gekopieerd uit de bronnen hieronder. AI schrijft niets, verandert niets en legt niets uit",
 "Translation": "Vertaling",
 "Recitation": "Recitatie",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "De letters van alle 6.236 verzen zijn vergeleken met een tweede kopie, en ze zijn gelijk",
 "In English, all words are in small letters except Allah and Muhammad": "In het Engels staan alle woorden in kleine letters, behalve Allah en Muhammad",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "In het Engels, Urdu, Frans, Turks, Russisch, Indonesisch en Bengaals. Bij andere talen zie je Engels",
 "The dark words are the dua. The light words are the rest of the ayah": "De donkere woorden zijn de dua. De lichte woorden zijn de rest van het vers",
 "Each dua from a hadith names the book it comes from": "Bij elke dua uit een hadith staat uit welk boek die komt",
 "Money, Work And Study": "Geld, werk en leren",
@@ -155,5 +153,10 @@
 "Sneezing": "Niezen",
 "Sign Out Without Internet?": "Uitloggen zonder internet?",
 "Pages you saved just now may be lost": "Pagina's die je net hebt bewaard kunnen verloren gaan",
-"Sign Out Anyway": "Toch uitloggen"
+"Sign Out Anyway": "Toch uitloggen",
+"AI Translation": "AI-vertaling",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "De Koran, de vertalingen en de betekenissen worden door een programma gekopieerd uit de bronnen hieronder. Geen AI schrijft, verandert of legt er iets van uit",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Hadith en dua's met AI-vertaling erbij zijn door AI vertaald. Er kunnen fouten in staan, dus vraag een geleerde als het belangrijk is",
+"Where there is no printed translation, the page says AI Translation or shows English": "Waar geen gedrukte vertaling is, staat er AI-vertaling bij of is de tekst in het Engels",
+"Noor added the words of respect after the names": "Noor heeft de woorden van respect achter de namen toegevoegd"
 }

@@ -85,12 +85,10 @@
 "Share Picture": "Bild teilen",
 "Save Picture": "Bild speichern",
 "Copy Text": "Text kopieren",
-"Every ayah, hadith and dua is copied by a program from the sources below. No AI writes, changes or explains any of it": "Jeder Vers, jeder Hadith und jede Dua wird von einem Programm aus den Quellen unten kopiert. Keine KI schreibt, ändert oder erklärt etwas davon",
 "Translation": "Übersetzung",
 "Recitation": "Rezitation",
 "The letters of all 6,236 ayahs were compared with a second copy, and they match": "Die Buchstaben aller 6.236 Verse wurden mit einer zweiten Kopie verglichen, und sie sind gleich",
 "In English, all words are in small letters except Allah and Muhammad": "Auf Englisch sind alle Wörter kleingeschrieben, außer Allah und Muhammad",
-"In English, Urdu, French, Turkish, Russian, Indonesian and Bengali. Other languages show English": "Auf Englisch, Urdu, Französisch, Türkisch, Russisch, Indonesisch und Bengalisch. Bei anderen Sprachen steht es auf Englisch",
 "The dark words are the dua. The light words are the rest of the ayah": "Die dunklen Wörter sind die Dua. Die hellen Wörter sind der Rest vom Vers",
 "Each dua from a hadith names the book it comes from": "Bei jeder Dua aus einem Hadith steht, aus welchem Buch sie kommt",
 "Money, Work And Study": "Geld, Arbeit und Lernen",
@@ -155,5 +153,10 @@
 "Sneezing": "Niesen",
 "Sign Out Without Internet?": "Ohne Internet abmelden?",
 "Pages you saved just now may be lost": "Gerade gespeicherte Seiten können verloren gehen",
-"Sign Out Anyway": "Trotzdem abmelden"
+"Sign Out Anyway": "Trotzdem abmelden",
+"AI Translation": "KI-Übersetzung",
+"The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Der Koran, seine Übersetzungen und Bedeutungen werden von einem Programm aus den Quellen unten kopiert. Keine KI schreibt, ändert oder erklärt etwas davon",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Hadithe und Duas mit dem Hinweis KI-Übersetzung hat eine KI übersetzt. Sie können Fehler haben, frag also einen Gelehrten, wenn es wichtig ist",
+"Where there is no printed translation, the page says AI Translation or shows English": "Wo es keine gedruckte Übersetzung gibt, steht KI-Übersetzung dabei oder der Text ist auf Englisch",
+"Noor added the words of respect after the names": "Noor hat die Worte der Ehrung nach den Namen ergänzt"
 }
