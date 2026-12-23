@@ -141,7 +141,7 @@ button.unseen:focus-visible { display: block; margin: 0 auto 12px; padding: 8px 
 .pill { display: grid; place-items: center; width: 64px; height: 36px; }
 .pill .icon { width: 20px; height: 20px; }
 #actions small { font-size: var(--caption); line-height: 1.25; white-space: nowrap; }
-#actions .away { visibility: hidden; }
+#actions :disabled { opacity: .36; cursor: default; }
 #actions [aria-pressed=true] .icon { fill: currentColor; }
 #hint { position: absolute; left: 0; right: 0; bottom: 100%; padding: 26px 0 8px; background: linear-gradient(transparent, var(--page) 45%); text-align: center; font-size: var(--meta); color: var(--quiet); animation: lift 1.8s ease-in-out infinite; }
 @keyframes lift { 50% { transform: translateY(-3px); } }
@@ -253,7 +253,7 @@ mark { background: none; color: var(--green); font-weight: 700; }
 .leaf .layer { flex: none; margin-top: 4px; max-height: 3lh; font-size: var(--meta); overflow: hidden; }
 .leaf .ur { max-height: 2lh; }
 .leaf .ribbon + .layer { max-height: 2lh; font-size: 1.125rem; }
-.leaf b { margin-top: auto; padding-top: 8px; font-size: var(--caption); color: var(--ink); }
+.leaf b { text-align: center; text-wrap: balance; margin-top: auto; padding-top: 8px; font-size: var(--caption); color: var(--ink); }
 
 /* ---- You, sign in, notes */
 .screen .body > h1, .note h1 { font-size: var(--head); margin-top: 8px; }
