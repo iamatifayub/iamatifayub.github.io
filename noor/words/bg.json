@@ -34,7 +34,7 @@
 "Sign in to find your saved pages on any phone": "Влез, за да намираш запазените си страници на всеки телефон",
 "Google Did Not Answer. Try Again": "Google не отговори. Опитай пак",
 "Could Not Send The Code. Try Again In A Minute": "Кодът не можа да бъде изпратен. Опитай пак след минута",
-"That Code Did Not Work": "Този код не стана",
+"That Code Did Not Work": "Този код не работи",
 "Wait A Minute, Then Try Again": "Изчакай една минута и опитай пак",
 "No Internet": "Няма интернет",
 "This page is not on your phone yet": "Тази страница още не е на телефона ти",
@@ -156,7 +156,7 @@
 "Sign Out Anyway": "Излез въпреки това",
 "AI Translation": "Превод от ИИ",
 "The Quran, its translations and its meanings are copied by a program from the sources below. No AI writes, changes or explains any of it": "Коранът, неговите преводи и значения се копират от програма от източниците по-долу. ИИ не пише, не променя и не обяснява нищо от него",
-"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Хадисите и дуата с надпис Превод от ИИ са преведени от ИИ. В тях може да има грешки, затова питай учен, когато е важно",
+"Hadith and duas marked AI Translation were translated by AI. They can have mistakes, so ask a scholar when it matters": "Хадисите и дуите с надпис Превод от ИИ са преведени от ИИ. В тях може да има грешки, затова питай учен, когато е важно",
 "Where there is no printed translation, the page says AI Translation or shows English": "Където няма печатен превод, пише Превод от ИИ или текстът е на английски",
 "Noor added the words of respect after the names": "Noor добави думите на почит след имената"
 }
