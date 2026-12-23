@@ -1,8 +1,15 @@
+/* The same page, letters and colours as the app */
 @font-face { font-family: Ubuntu; src: url(fonts/ubuntu-400.woff2); }
 @font-face { font-family: Ubuntu; src: url(fonts/ubuntu-700.woff2); font-weight: 700; }
-body { max-width: 640px; margin: 0 auto; padding: 40px 28px 60px; background: #f7f7f5; color: #363c45; font: 18px/1.55 Ubuntu, sans-serif; }
-h1, h2 { color: #14171b; letter-spacing: -.02em; line-height: 1.15; }
-h1 { font-size: 34px; }
-h2 { font-size: 20px; margin: 30px 0 6px; }
-p { margin: 0 0 10px; }
-a { color: #0b6b4d; font-weight: 700; }
+:root { color-scheme: light; --page: #f7f7f5; --ink: #14171b; --text: #363c45; --green: #0b6b4d; --side: clamp(20px, 5.5vw, 24px); }
+:root[data-theme=night] { color-scheme: dark; --page: #16181b; --ink: #e4e7eb; --text: #b9bfc8; --green: #4fb892; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { max-width: calc(600px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side) 40px; background: var(--page); color: var(--text); font: 1.0625rem/1.5 Ubuntu, sans-serif; }
+header { display: flex; align-items: center; height: 56px; }
+.back { display: grid; place-items: center; width: 48px; height: 48px; margin-left: -16px; color: var(--ink); }
+.back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+h1, h2 { color: var(--ink); letter-spacing: -.02em; line-height: 1.12; }
+h1 { font-size: clamp(1.625rem, 1.5rem + .9vw, 2rem); margin-top: 8px; }
+h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+a { color: var(--green); font-weight: 700; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
