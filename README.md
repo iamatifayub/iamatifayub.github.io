@@ -6,6 +6,7 @@ Live site: https://iamatifayub.github.io (profile of Atif Ayub, with all apps be
 
 | App | Area | What it does |
 | --- | --- | --- |
+| [Goa Sunshine (Car Racing Game)](https://iamatifayub.github.io/goa-sunshine/) | Games | Race five real beaches of Goa in your browser, alone or with friends. |
 | [Red Flag Detector](https://iamatifayub.github.io/red-flag-detector/) | Love | Upload a chat or screenshots and see 10 relationship traits per person, with proof. |
 | [Gold Bill Check](https://iamatifayub.github.io/gold-bill-check/) | Money | Check a gold jewellery bill: fair price, hidden markup and what your old gold should fetch. |
 | [Health Policy Ka Sach](https://iamatifayub.github.io/health-policy-ka-sach/) | Money | Upload a health insurance policy and see the hidden catches in simple words. |

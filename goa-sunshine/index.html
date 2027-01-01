@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Goa Sunshine (Car Racing Game)</title>
+    <meta
+      name="description"
+      content="Race five real beaches of Goa in your browser: racing cars, off-roaders and water scooters. Play alone or send friends a room code. Free."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121214'/%3E%3Cpath d='M14 38a18 18 0 0 1 36 0z' fill='%23FFC81F'/%3E%3Cpath d='M12 46h40' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <meta property="og:title" content="Goa Sunshine (Car Racing Game)" />
+    <meta property="og:description" content="Race five real beaches of Goa. Tap to play, no app and no login." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://iamatifayub.github.io/goa-sunshine/p/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#121214" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="apple-touch-icon" href="./p/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Goa Sunshine" />
+    <script type="module" crossorigin src="./assets/index-aNeJQTYw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm66USyv.css">
+  </head>
+  <body>
+    <div id="app">
+      <script>
+        // the picture of the chosen beach is fetched first, so something real shows straight away
+        (function () {
+          var p = "baga-road",
+            e = "";
+          try {
+            var d = JSON.parse(localStorage.getItem("sunline.save")),
+              s = d.setup,
+              id = d.rides[s.kind];
+            if (/^(baga|anjuna|vagator|miramar|palolem)-(road|sand|water)$/.test(s.place + "-" + s.kind)) p = s.place + "-" + s.kind;
+            if (id !== { road: "marlow", sand: "rover", water: "dolfin" }[s.kind] || d.paint[id] || d.wheels[id]) e = "-empty";
+          } catch (x) {}
+          p = "p/" + p + e + (innerHeight > innerWidth ? "-tall" : "") + ".webp";
+          document.getElementById("app").style.setProperty("--poster", "url(" + new URL(p, document.baseURI) + ")");
+        })();
+      </script>
+      <canvas id="view" tabindex="0" aria-label="Race view"></canvas>
+      <div id="speedlines"></div>
+      <div id="hud" hidden>
+        <div id="tl" class="chip">
+          <div id="pos"></div>
+          <div id="lap"></div>
+        </div>
+        <div id="tc" class="chip">
+          <div id="time"></div>
+          <div id="best"></div>
+        </div>
+        <canvas id="map" width="300" height="300" aria-label="Course map"></canvas>
+        <div id="near"></div>
+        <div id="msg" role="status" aria-live="polite"></div>
+        <div id="drive" class="chip">
+          <div id="speedrow">
+            <span id="speed">0</span><span id="unit"><b id="gear">N</b><i>km/h</i></span>
+          </div>
+          <div id="nitro"><i></i></div>
+        </div>
+        <button id="skip" class="btn" hidden>SKIP</button>
+      </div>
+      <div id="touch" hidden>
+        <div class="steer">
+          <button data-k="left" aria-label="Steer left">
+            <svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></button
+          ><button data-k="right" aria-label="Steer right">
+            <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg>
+          </button>
+        </div>
+        <div class="pedals">
+          <button class="round" data-k="drift">DRIFT</button><button class="round" data-k="nitro">NITRO</button
+          ><button data-k="brake" aria-label="Brake and reverse">
+            <svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8" /></svg></button
+          ><button class="go" data-k="throttle" aria-label="Accelerate">
+            <svg viewBox="0 0 24 24"><path d="m4 15 8-8 8 8" /></svg>
+          </button>
+        </div>
+        <div class="tools">
+          <button data-k="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button
+          ><button data-k="camera" aria-label="Change camera">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg></button
+          ><button data-k="rewind" aria-label="Rewind">
+            <svg viewBox="0 0 24 24"><path d="M12 6 4 12l8 6zM21 6l-8 6 8 6z" /></svg><b id="rewinds"></b>
+          </button>
+        </div>
+      </div>
+      <div id="veil"></div>
+      <main id="ui"></main>
+      <div id="pop" hidden></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="load" role="status">
+        <div class="logo">GOA SUNSHINE<small>CAR RACING GAME</small></div>
+        <div class="bar"><i></i></div>
+        <p>Loading</p>
+        <small></small>
+        <button class="btn main" hidden>TRY AGAIN</button>
+      </div>
+    </div>
+  </body>
+</html>
