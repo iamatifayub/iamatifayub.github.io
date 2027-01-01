@@ -21,7 +21,6 @@
   var KEY='theme',root=document.documentElement,NATIVE=root.hasAttribute('data-native-light');
   /* 1 SWITCH: light is the default on every new visit; a dark choice lasts only while this tab stays open */
   try{localStorage.removeItem(KEY)}catch(e){}
-  try{var nv=performance.getEntriesByType('navigation')[0];if(!nv||nv.type!=='navigate'||!document.referrer||new URL(document.referrer).host!==location.host)sessionStorage.removeItem(KEY)}catch(e){}
   function get(){try{return sessionStorage.getItem(KEY)||'light'}catch(e){return 'light'}}
   function save(m){try{sessionStorage.setItem(KEY,m)}catch(e){}}
   /* set the theme before the first paint so nothing flashes */
@@ -92,6 +91,8 @@
   var btns=[];
   function apply(m){root.setAttribute('data-theme',m);if(NATIVE)root.classList.toggle('th-lightbase',m==='light');
     btns.forEach(function(b){b.setAttribute('aria-checked',m==='light');b.setAttribute('aria-label','Theme: '+(m==='light'?'Light':'Dark')+'. Click to switch')})}
+  /* a page brought back by the Back button keeps its old look: match it to the choice made since */
+  addEventListener('pageshow',function(e){if(e.persisted&&root.getAttribute('data-theme')!==get()){apply(get());tint();setTimeout(tw,600)}});
   function make(){
     var b=document.createElement('button');b.type='button';b.className='ts';b.setAttribute('role','switch');
     b.innerHTML='<span class="ts-k"></span><em class="ts-m"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></em><em class="ts-s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></em>';
