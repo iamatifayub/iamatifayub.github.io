@@ -24,8 +24,8 @@
     <link rel="apple-touch-icon" href="./p/icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Goa Sunshine" />
-    <script type="module" crossorigin src="./assets/index-aNeJQTYw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm66USyv.css">
+    <script type="module" crossorigin src="./assets/index-CGz7QN39.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D5ObAnDQ.css">
   </head>
   <body>
     <div id="app">
@@ -47,25 +47,30 @@
       </script>
       <canvas id="view" tabindex="0" aria-label="Race view"></canvas>
       <div id="speedlines"></div>
+      <div id="drops" aria-hidden="true"></div>
+      <div id="flash" aria-hidden="true"></div>
       <div id="hud" hidden>
         <div id="tl" class="chip">
           <div id="pos"></div>
           <div id="lap"></div>
+          <div id="sky"></div>
         </div>
         <div id="tc" class="chip">
           <div id="time"></div>
           <div id="best"></div>
+          <div id="dist"></div>
         </div>
         <canvas id="map" width="300" height="300" aria-label="Course map"></canvas>
         <div id="near"></div>
         <div id="msg" role="status" aria-live="polite"></div>
         <div id="drive" class="chip">
+          <div id="tacho" aria-hidden="true"></div>
           <div id="speedrow">
-            <span id="speed">0</span><span id="unit"><b id="gear">N</b><i>km/h</i></span>
+            <b id="gear">N</b><span id="speed">0</span><span id="unit"><i>km/h</i></span>
           </div>
           <div id="nitro"><i></i></div>
         </div>
-        <button id="skip" class="btn" hidden>SKIP</button>
+        <button id="skip" class="btn" hidden>Skip</button>
       </div>
       <div id="touch" hidden>
         <div class="steer">
@@ -76,7 +81,7 @@
           </button>
         </div>
         <div class="pedals">
-          <button class="round" data-k="drift">DRIFT</button><button class="round" data-k="nitro">NITRO</button
+          <button class="round" data-k="drift">Drift</button><button class="round" data-k="nitro">Nitro</button
           ><button data-k="brake" aria-label="Brake and reverse">
             <svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8" /></svg></button
           ><button class="go" data-k="throttle" aria-label="Accelerate">
@@ -101,11 +106,11 @@
       <div id="pop" hidden></div>
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="load" role="status">
-        <div class="logo">GOA SUNSHINE<small>CAR RACING GAME</small></div>
+        <div class="logo">Goa Sunshine<small>Car Racing Game</small></div>
         <div class="bar"><i></i></div>
         <p>Loading</p>
         <small></small>
-        <button class="btn main" hidden>TRY AGAIN</button>
+        <button class="btn main" hidden>Try Again</button>
       </div>
     </div>
   </body>
