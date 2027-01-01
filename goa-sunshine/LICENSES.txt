@@ -24,8 +24,8 @@ SOFTWARE.
 
 ----------------------------------------------------------------------
 
-Car body of Cafreal and Sunshine One, and the wheels and seats of the
-other road cars with roofs
+Car body of Cafreal and Sunshine One, and wheels and seats used in other
+cars that have roofs
 
 "Car Concept" (c) 2024 Darmstadt Graphics Group GmbH and Eric Chadwick,
 from the Khronos glTF sample models.
