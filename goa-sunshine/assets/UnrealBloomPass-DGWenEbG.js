@@ -1,4 +1,4 @@
-import{a as e,d as t,g,h as r,m,n,p,s}from"./index-PepsfMhq.js";import{n as c,t as l}from"./Pass-CW4LVqve.js";import{t as u}from"./CopyShader-CHGAmNbz.js";var d={name:`LuminosityHighPassShader`,uniforms:{tDiffuse:{value:null},luminosityThreshold:{value:1},smoothWidth:{value:1},defaultColor:{value:new n(0)},defaultOpacity:{value:0}},vertexShader:`
+import{a as e,d as t,g,h as r,m,n,p,s}from"./index-CfUmfKo7.js";import{n as c,t as l}from"./Pass-B7Tf7yfK.js";import{t as u}from"./CopyShader-CHGAmNbz.js";var d={name:`LuminosityHighPassShader`,uniforms:{tDiffuse:{value:null},luminosityThreshold:{value:1},smoothWidth:{value:1},defaultColor:{value:new n(0)},defaultOpacity:{value:0}},vertexShader:`
 
 		varying vec2 vUv;
 
